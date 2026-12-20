@@ -1,7 +1,7 @@
 {
   "name": "Fedmode",
   "short_name": "Fedmode",
-  "description": "Fedmode, yapay zekâ beslenme koçudur. Yemeğini fotoğrafla, kalori ve besin değerlerini gör; sağlıklı seçimlerle sosyal medya dakikası kazan. Android için, yakında.",
+  "description": "Yürüdükçe, su içtikçe ve iyi uyudukça sosyal medya dakikası kazan. Öğününü fotoğrafla, koçuna sor. Dakikan bitince seçtiğin uygulamalar kapanır. Android için, yakında.",
   "lang": "tr",
   "start_url": "/",
   "scope": "/",

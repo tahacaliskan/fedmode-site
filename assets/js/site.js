@@ -1,4 +1,4 @@
-/* Fedmode site v2: progressive enhancement only. No cookies, no storage, no third-party requests.
+/* Fedmode site v3: progressive enhancement only. No cookies, no third-party requests (theme.js keeps the appearance choice).
    Source: 05_website/_build/src/site.js (copied by build.py). Without this file every page still works:
    the menu button is a link to the footer navigation, the waitlist form falls back to mailto,
    the film play button links to the mp4 and all content is visible.
@@ -64,7 +64,7 @@
     new IntersectionObserver(function (en) { hdr.classList.toggle('is-condensed', !en[0].isIntersecting); }).observe(sentinel);
   }
 
-  /* ------------------------------------------------------------ full-screen menu (below 900px) */
+  /* ------------------------------------------------------------ full-screen menu (below 1120px) */
   var menu = doc.getElementById('site-menu');
   var toggle = doc.querySelector('[data-menu-open]');
   var fallback = doc.querySelector('.menu-fallback');
@@ -117,7 +117,7 @@
       if (url.pathname === location.pathname && url.hash) { e.preventDefault(); closeMenu(false); scrollToHash(url.hash); }
       else { closeMenu(false); }
     });
-    window.matchMedia('(min-width: 900px)').addEventListener('change', function (m) { if (m.matches) { closeMenu(false); } });
+    window.matchMedia('(min-width: 1120px)').addEventListener('change', function (m) { if (m.matches) { closeMenu(false); } });
   }
 
   /* ------------------------------------------------------------ same-page anchors (Lenis when running, native otherwise) */
@@ -249,11 +249,13 @@
     /* reveals: only for elements still below the fold, so nothing that is already on screen blinks */
     var vh = window.innerHeight;
     var pending = Array.prototype.filter.call(doc.querySelectorAll('[data-reveal]'), function (el) { return el.getBoundingClientRect().top > vh * 0.92; });
-    gsap.set(pending, { opacity: 0, y: 20 });
-    ST.batch(pending, {
-      start: 'top 88%', once: true, interval: 0.1,
-      onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.075, overwrite: true, clearProps: 'transform' }); }
-    });
+    if (pending.length) {
+      gsap.set(pending, { opacity: 0, y: 20 });
+      ST.batch(pending, {
+        start: 'top 88%', once: true, interval: 0.1,
+        onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.075, overwrite: true, clearProps: 'transform' }); }
+      });
+    }
 
     if (fine) {
       /* the film frame settles to full size as it enters: draws the eye to the film */
@@ -261,11 +263,26 @@
         if (frame.getBoundingClientRect().top < vh) { return; }
         gsap.fromTo(frame, { scale: 0.95 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'top 35%', scrub: true } });
       });
-      /* the back phone in a hero drifts slower than the page: depth between the two captures */
-      doc.querySelectorAll('.cascade .p-back').forEach(function (p) {
-        gsap.to(p, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: p.closest('section'), start: 'top top', end: 'bottom top', scrub: true } });
+    }
+    /* the sheet below recedes while the next one slides over it: shows that they are layers of one day */
+    var sheets = gsap.utils.toArray('[data-sheet]');
+    if (window.matchMedia('(min-width: 900px) and (min-height: 620px)').matches) {
+      sheets.forEach(function (sh, i) {
+        if (i === sheets.length - 1) { return; }
+        gsap.to(sh.querySelector('.sheet-in'), { scale: 0.9, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: sheets[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
       });
     }
+    /* the plate turns as you scroll: the same gesture as in the app */
+    doc.querySelectorAll('[data-spin]').forEach(function (el) {
+      gsap.fromTo(el, { rotation: -50 }, { rotation: 46, ease: 'none', scrollTrigger: { trigger: el.closest('article'), start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    });
+    /* steps are counted while the number comes in */
+    doc.querySelectorAll('[data-count]').forEach(function (el) {
+      var to = parseInt(el.dataset.count, 10), loc = root.lang === 'en' ? 'en-US' : 'tr-TR', o = { v: 0 };
+      if (el.getBoundingClientRect().top < vh) { return; }
+      gsap.to(o, { v: to, ease: 'none', onUpdate: function () { el.textContent = Math.round(o.v).toLocaleString(loc); },
+        scrollTrigger: { trigger: el.closest('[data-sheet]') || el, start: 'top 75%', end: 'top 8%', scrub: 0.4 } });
+    });
     /* the first ScrollTrigger refresh cancels a native smooth scroll that the same tap started: resume it */
     if (!lenis) {
       ST.addEventListener('refresh', function () {
