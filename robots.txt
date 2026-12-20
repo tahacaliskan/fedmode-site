@@ -1,0 +1,6 @@
+# DRAFT: the legal pages describe the app as it will be once release gates G1-G14 are closed (04_legal/LEGAL_NOTES.md).
+# Keep everything out of search until then. At launch set DRAFT_BANNER = False in build.py and rebuild: this file then allows crawling.
+User-agent: *
+Disallow: /
+
+Sitemap: https://fedmode.com/sitemap.xml
