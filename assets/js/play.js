@@ -180,16 +180,4 @@
     }
     range.addEventListener('input', upd); upd();
   });
-
-  /* ------------------------------------------------------------ the real app in a frame, only after a tap */
-  $$('[data-play=app]').forEach(function (box) {
-    var btn = $('[data-open-app]', box), slot = $('[data-slot]', box);
-    btn.addEventListener('click', function () {
-      var f = doc.createElement('iframe');
-      f.src = box.dataset.src; f.title = 'Fedmode'; f.setAttribute('allow', 'clipboard-write; web-share');
-      box.classList.add('is-loading');
-      f.addEventListener('load', function () { setTimeout(function () { box.classList.add('is-on'); }, 900); });
-      slot.appendChild(f);
-    });
-  });
 })();
