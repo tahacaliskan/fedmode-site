@@ -30,6 +30,9 @@
     plates = plates || fetch('/assets/data/plates.json').then(function (r) { return r.json(); });
     return plates;
   }
+  /* English pages: dishes that are known everywhere (11, so that steps of 5 visit them all). The daily plate stays the one in the app. */
+  var WORLD = ['mercimek_corbasi', 'yulafli_yogurt', 'kuru_fasulye', 'taze_fasulye', 'karniyarik', 'tavuk_sis', 'levrek', 'nohutlu_pilav', 'coban_salata', 'meyve', 'sutlac'];
+  function dishesFor(d, daily) { return en && !daily ? d.dishes.filter(function (x) { return WORLD.indexOf(x.id) >= 0; }) : d.dishes; }
   function share(text, btn) {
     if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { navigator.share({ text: text }).catch(function () {}); return; }
     var old = btn.textContent;
@@ -113,10 +116,11 @@
     ['pointerup', 'pointercancel'].forEach(function (n) { dial.addEventListener(n, function () { lastA = null; dial.classList.remove('is-held'); }); });
     var boot = function () {
       load().then(function (d) {
-        list = d.dishes;
+        list = dishesFor(d, daily);
         var now = new Date();
         day = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 8)) / 864e5);
         index = (((day * 7 + 3) % list.length) + list.length) % list.length;
+        if (list.length !== d.dishes.length) { day = null; } /* not the numbered plate of the day */
         start(); box.classList.add('is-ready');
         var s = daily ? saved() : {};
         if (s.day === day && s.g) {
@@ -161,7 +165,7 @@
     });
     next.addEventListener('click', deal);
     new IntersectionObserver(function (e, o) {
-      if (e[0].isIntersecting) { o.disconnect(); load().then(function (d) { list = d.dishes; deal(); box.classList.add('is-ready'); }).catch(function () {}); }
+      if (e[0].isIntersecting) { o.disconnect(); load().then(function (d) { list = dishesFor(d, false); deal(); box.classList.add('is-ready'); }).catch(function () {}); }
     }, { rootMargin: '600px' }).observe(box);
   });
 
