@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=c8bc4feb">
-<script src="/assets/js/site.js?v=56f46f89" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=f72bf0bf">
+<script src="/assets/js/site.js?v=11fbdfdd" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fedmode.com/en/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://fedmode.com/en/privacy/"}]}]}</script>
 </head>
 <body class="pg-privacy">
@@ -63,8 +63,8 @@
 <div class="doc"><div class="prose"><p class="draft" role="note">Draft, not in force. This text describes the app as it will be at release (it applies once release gates G1-G14 are closed) and will be reviewed by a lawyer first. Fields in square brackets will be filled in. The Turkish text is the master.</p><p>Effective date: [YURURLUK_TARIHI] · App: Fedmode (Android, package com.fedmode.fedmode) · Section numbers match the Turkish text.</p>
 <h2 id="s-1-summary">1. Summary</h2>
 <ul>
-<li>Fedmode has no accounts and no Fedmode server. Your data mostly stays on your phone.</li>
-<li>The only data that leaves the phone is for the AI features. When you use them, the data listed in section 5 is sent to our AI provider, Anthropic, PBC (United States).</li>
+<li>We store none of the data you keep in the app. Fedmode has no accounts and no server of its own; your records stay on your phone and never come to us.</li>
+<li>The only data that leaves the phone is for the AI features. When you use them, the data listed in section 5 is sent to our AI service provider in the United States.</li>
 <li>Health data is sensitive personal data. We process it only with your explicit consent, given separately and withdrawable at any time.</li>
 <li>We do not use your data for advertising and we do not sell it. The app has no ads, analytics or tracking tools.</li>
 <li>You can delete your data inside the app (see <a href="/en/account-deletion/">Account and Data Deletion</a> and section 10).</li>
@@ -184,8 +184,8 @@
 </table></div>
 <p>Fedmode does not ask for camera, location, microphone, contacts or storage permissions. Android's own camera and photo picker are used.</p>
 <h2 id="s-5-ai-features-and-what-is-sent">5. AI features and what is sent</h2>
-<p>The only request Fedmode makes from your phone to the internet is an HTTPS request to the AI provider (Anthropic, PBC, USA). Nothing goes to any advertising, analytics, crash-reporting or payment service.</p>
-<p>The provider processes the request on Fedmode's behalf and returns a reply. Legal relationship: [AI_SAGLAYICI_DPA]. Whether and how long the provider keeps data: [VERI_SAKLAMA_SURESI]. The provider's own terms also apply.</p>
+<p>The only request Fedmode makes from your phone to the internet is an HTTPS request to the AI service provider in the USA. Nothing goes to any advertising, analytics, crash-reporting or payment service.</p>
+<p>The provider processes the request on Fedmode's behalf and returns a reply. Legal relationship: [AI_SAGLAYICI_DPA]. The provider deletes requests and answers within 30 days. If it detects misuse it may keep them for up to 2 years, and where the law requires it, for that period. Fedmode itself does not store these requests. The provider's own terms also apply.</p>
 <div class="table-wrap" role="region" aria-label="Table 3" tabindex="0"><table>
 <thead>
 <tr>
@@ -203,7 +203,7 @@
 <td>Your typed meal description</td>
 </tr>
 <tr>
-<td>Plan notes (during first setup, "Planın hazırlanıyor")</td>
+<td>Plan notes (only if you gave the weekly program consent)</td>
 <td>Name, goal, age, height, weight, target weight, calorie/protein/water targets, obstacles, aims, "why" note, daily social media hours and chosen apps</td>
 </tr>
 <tr>
@@ -295,7 +295,7 @@
 <ul>
 <li>Data read from Health Connect is stored on your phone and used on screens, in target calculations and in earning minutes.</li>
 <li>Of this data, steps, distance, active calories, workouts, sleep, water and weight are sent as summaries to the AI provider to provide user-facing features (coach reply, motivation note, weekly insight, program), if you consented (section 5).</li>
-<li>Write-back to Health Connect happens only if you turn on "Health Connect'e geri yaz". Turn it off in Profil › Bağlantılar.</li>
+<li>Write-back to Health Connect happens only if you turn on "Write to Health Connect"; it is off at first. Turn it off in Me › Settings › Health data.</li>
 </ul>
 <h3 id="s-63-limited-use-statement">6.3 Limited Use statement</h3>
 <p>The use of information received from Health Connect will adhere to the Google Play User Data Policy, including the Limited Use requirements. In particular:</p>
@@ -333,8 +333,8 @@
 </thead>
 <tbody>
 <tr>
-<td>Anthropic, PBC</td>
-<td>AI service provider (processor, under the [AI_SAGLAYICI_DPA] contract)</td>
+<td>Our AI service provider</td>
+<td>Service that turns a photo or text into an answer (processor, under the [AI_SAGLAYICI_DPA] contract)</td>
 <td>United States</td>
 <td>When you use the section 5 features</td>
 </tr>
@@ -426,8 +426,8 @@
 </tr>
 <tr>
 <td>The provider's copy of AI requests</td>
-<td>Anthropic, PBC (US)</td>
-<td>[VERI_SAKLAMA_SURESI]</td>
+<td>AI service provider (US)</td>
+<td>At most 30 days; up to 2 years if the service detects misuse, or as long as the law requires</td>
 <td>With no account, we may not be able to match a request to you; see <a href="/en/account-deletion/">Account and Data Deletion</a></td>
 </tr>
 <tr>

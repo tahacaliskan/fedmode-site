@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=c8bc4feb">
-<script src="/assets/js/site.js?v=56f46f89" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=f72bf0bf">
+<script src="/assets/js/site.js?v=11fbdfdd" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fedmode.com/en/"},{"@type":"ListItem","position":2,"name":"Explicit Consent Text","item":"https://fedmode.com/en/explicit-consent/"}]}]}</script>
 </head>
 <body class="pg-consent">
@@ -61,14 +61,14 @@
 <div class="wrap doc-grid">
 <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><div class="toc-in"><h2>On this page</h2><ol><li><a href="#s-item-1-processing-my-health-data">Item 1. Processing my health data</a></li><li><a href="#s-item-2-transfer-of-my-data-abroad-to-the-ai-service-provider">Item 2. Transfer of my data abroad to the AI service provider</a></li><li><a href="#s-item-3-health-connect">Item 3. Health Connect</a></li><li><a href="#s-item-4-age">Item 4. Age</a></li><li><a href="#s-withdrawing-your-consent">Withdrawing your consent</a></li><li><a href="#s-record">Record</a></li></ol></div></details></aside>
 <div class="doc"><div class="prose"><p class="draft" role="note">Draft, not in force. This text describes the app as it will be at release (it applies once release gates G1-G14 are closed) and will be reviewed by a lawyer first. Fields in square brackets will be filled in. The Turkish text is the master.</p><p>Effective date: [YURURLUK_TARIHI] · Data controller: [SIRKET_UNVANI], [ADRES], destek@fedmode.com</p>
-<p>This text is shown on a separate screen during Fedmode setup, after the information notice has been read. It is separate from the information notice (<a href="/en/kvkk-notice/">KVKK Information Notice</a>). Each item is a separate consent box and none of them is ticked by default. Not approving an item does not stop you from using the app, apart from the features named below. Ticking the box counts as consent; leaving it empty, leaving the screen or the screen closing by itself does not.</p>
+<p>This text is separate from the information notice (<a href="/en/kvkk-notice/">KVKK Information Notice</a>). Each consent is asked for separately and none is ticked in advance: Item 1 during setup, before any health question; Item 2 the first time you use the AI feature; Item 3 when you connect Health Connect. Not approving Items 2 and 3 does not stop you from using the app, apart from the features named below. Ticking the box or tapping "I consent" counts as consent; leaving it empty, leaving the screen or the screen closing does not.</p>
 <h2 id="s-item-1-processing-my-health-data">Item 1. Processing my health data</h2>
 <p>Subject: Processing in the app of my health-related special category personal data (weight, height, target weight, meals and nutrition values, water, sleep, steps, workouts, mood/energy/stress log and note, dietary restrictions, meal photos).</p>
 <p>Purpose: To calculate my daily targets, keep my logs, and show minute earnings and summaries. The data is kept on my phone; it is not sent to Fedmode.</p>
 <p>Consent box:  I give explicit consent to the processing of my health data for the purpose above.</p>
-<p>Without this item: Features that require entering health data cannot be used; the parts of the app that do not depend on them (for example the guard, the quote of the day) work in a limited way.</p>
+<p>Without this item: Setup is not completed. The main function of Fedmode is to work out your social media minutes from these data; the app cannot work without them.</p>
 <h2 id="s-item-2-transfer-of-my-data-abroad-to-the-ai-service-provider">Item 2. Transfer of my data abroad to the AI service provider</h2>
-<p>Subject: Sending the data listed below, encrypted over the internet, to Anthropic, PBC (United States of America), and processing it there, to run the relevant AI feature. The data sent depends on which feature is used; the boxes are separate per feature.</p>
+<p>Subject: Sending the data listed below, encrypted over the internet, to our AI service provider in the United States of America, and processing it there, to run the relevant AI feature. The data sent depends on which feature is used; the boxes are separate per feature.</p>
 <p><strong>2a. Meal scan (sent when you choose a meal)</strong></p>
 <ul>
 <li>My meal photo (hidden information in the photo, such as location, is removed before sending) and a fixed instruction;</li>
@@ -91,7 +91,7 @@
 <li>my weekly program tasks and their status;</li>
 <li>for the weekly insight, a 7-day summary in addition to these.</li>
 </ul>
-<p><strong>2c. Plan notes and weekly program (sent at the "Your plan is being prepared" step during setup and when I ask for a program)</strong></p>
+<p><strong>2c. Plan notes and weekly program (sent only after I give this consent, when I ask for a program; nothing is sent during setup)</strong></p>
 <ul>
 <li>Plan notes: name, goal, age, height, weight, target weight, calorie, protein and water targets, my obstacles, my goals, my "why" note and other "why" answers, the number of hours of my daily social media time and the apps I chose;</li>
 <li>Weekly program: name, age, gender choice, height, weight, goal, activity, goals, sleep times, obstacles, "why" note, screen time and apps;</li>
@@ -100,7 +100,7 @@
 </ul>
 <p>Details of the data sent, per feature: <a href="/en/privacy/">Privacy Policy</a>, section 5. Not sent: per-app seconds, raw usage events, the path of the photo file, phone number, e-mail address, ID number.</p>
 <p>Legal basis of the transfer: the Board's standard contract (signed and notified to the Authority) + explicit consent under Article 6; the AI features are not released before the standard contract is notified. My explicit consent is not on its own the basis for the continuous transfer; it is given separately, in addition to the standard contract, for the processing of my special category data.</p>
-<p>Information on the risks: The data is processed outside Türkiye, in a country for which Türkiye has not issued an adequacy decision. Retention and access conditions at the provider are set by [VERI_SAKLAMA_SURESI] and [AI_SAGLAYICI_DPA]; the data is subject to the provider's security measures, and the powers of Turkish courts or the Board may not apply to this processing in the same way. AI output can be wrong.</p>
+<p>Information on the risks: The data is processed outside Türkiye, in a country for which Türkiye has not issued an adequacy decision. Retention at the provider: at most 30 days; up to 2 years if the service detects misuse, or as long as the law requires. Access conditions are set by [AI_SAGLAYICI_DPA]; the data is subject to the provider's security measures, and the powers of Turkish courts or the Board may not apply to this processing in the same way. AI output can be wrong.</p>
 <p>Consent boxes (separately):</p>
 <ul>
 <li>2a. I give explicit consent to the transfer abroad, as listed above, of my meal photo and the meal description I typed.</li>
@@ -113,14 +113,14 @@
 <p>Consent boxes (separately):</p>
 <ul>
 <li>3a. I give explicit consent to the data above being read from Health Connect. (Android also asks for permission for each data type.)</li>
-<li>3b. I give explicit consent to my meal, water and weight logs being written to Health Connect. (I can turn this off at any time in Profile › Connections.)</li>
+<li>3b. I give explicit consent to my meal, water and weight logs being written to Health Connect. (I can turn this off at any time in Me › Settings › Health data.)</li>
 </ul>
 <p>The steps, distance, active calories, workouts, sleep, water and weight I read from these data are included in the coach context if I gave consent to Item 2b; heart rate data is never read. Without this item: the data can be entered by hand.</p>
 <h2 id="s-item-4-age">Item 4. Age</h2>
 <p>Fedmode is for people aged 18 and over. The year of birth is asked during setup; people under 18 cannot use the app or these consents. For this reason there is no box for a legal representative's approval; the screen asks for the statement "I am 18 or older".</p>
 <p>I declare that I am 18 or older.</p>
 <h2 id="s-withdrawing-your-consent">Withdrawing your consent</h2>
-<p>You can withdraw your consents at any time and free of charge, separately for each item, in Profile › Privacy › My consents. From the moment of withdrawal the related data is not processed and the related feature stops. Withdrawal applies to the future; it does not affect the lawfulness of earlier processing. To delete the data on your phone, see <a href="/en/account-deletion/">Account and Data Deletion</a>. You can also make the request by writing to destek@fedmode.com.</p>
+<p>You can withdraw your AI consents at any time and free of charge, separately for each feature, in Me › Settings › Privacy and consents. To withdraw the consent in Item 1, use "Delete everything" on the same screen; because the app cannot work without these data, your records are deleted and setup starts again. From the moment of withdrawal the related data is not processed and the related feature stops. Withdrawal applies to the future; it does not affect the lawfulness of earlier processing. To delete the data on your phone, see <a href="/en/account-deletion/">Account and Data Deletion</a>. You can also make the request by writing to destek@fedmode.com.</p>
 <h2 id="s-record">Record</h2>
 <p>Every consent you give or withdraw is recorded only on your phone, with the item number, the text version and a time stamp (for the data controller's duty of proof). This record is not sent to Fedmode.</p></div></div>
 </div>

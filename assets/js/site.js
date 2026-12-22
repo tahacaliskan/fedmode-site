@@ -1,6 +1,6 @@
 /* Fedmode site v4: progressive enhancement only. No cookies, no third-party requests (theme.js keeps the appearance choice).
    Source: 05_website/_build/src/site.js (copied by build.py). Without this file every page still works:
-   the menu button is a link to the footer navigation, the waitlist form falls back to mailto,
+   the menu button is a link to the footer navigation, the waitlist form sends nothing and the mail link under it is used,
    the film play button links to the mp4 and all content is visible.
    Motion engine: same set-up as AirviewTR (lib/motion/engine.ts): GSAP + ScrollTrigger, Lenis driven by the
    GSAP ticker ({lerp: 0.1, wheelMultiplier: 1, autoRaf: false}), loaded after first paint, never under

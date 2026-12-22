@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=c8bc4feb">
-<script src="/assets/js/site.js?v=56f46f89" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=f72bf0bf">
+<script src="/assets/js/site.js?v=11fbdfdd" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://fedmode.com/"},{"@type":"ListItem","position":2,"name":"Gizlilik Politikası","item":"https://fedmode.com/gizlilik/"}]}]}</script>
 </head>
 <body class="pg-privacy">
@@ -63,8 +63,8 @@
 <div class="doc"><div class="prose"><p class="draft" role="note">Taslak, yayında değildir. Bu metin, uygulamanın yayın öncesi hâlini anlatır (yayın kapıları G1-G14 kapanınca geçerli olur) ve yayından önce bir avukat tarafından gözden geçirilecektir. Köşeli parantezli alanlar doldurulacak.</p><p>Yürürlük tarihi: [YURURLUK_TARIHI] · Uygulama: Fedmode (Android, paket adı com.fedmode.fedmode) · Dil: Türkçe (İngilizce çeviri: <a href="/en/privacy/">Privacy Policy</a>)</p>
 <h2 id="s-1-ksa-ozet">1. Kısa özet</h2>
 <ul>
-<li>Fedmode'da hesap yoktur. Fedmode'un kendi sunucusu yoktur. Verileriniz esas olarak telefonunuzda durur.</li>
-<li>Telefondan dışarı çıkan tek veri akışı yapay zekâ özellikleridir. Bu özellikleri kullandığınızda ilgili veriler, yapay zekâ sağlayıcımız Anthropic, PBC'ye (Amerika Birleşik Devletleri) gönderilir. Bunun ne zaman ve hangi veriyle olduğu 5. bölümde tek tek yazılıdır.</li>
+<li>Uygulamadaki hiçbir verinizi saklamayız. Fedmode'da hesap ve Fedmode'a ait bir sunucu yoktur; kayıtlarınız telefonunuzda durur, bize gelmez.</li>
+<li>Telefondan dışarı çıkan tek veri akışı yapay zekâ özellikleridir. Bu özellikleri kullandığınızda ilgili veriler, Amerika Birleşik Devletleri'ndeki yapay zekâ hizmet sağlayıcımıza gönderilir. Bunun ne zaman ve hangi veriyle olduğu 5. bölümde tek tek yazılıdır.</li>
 <li>Sağlık verileriniz özel nitelikli kişisel verilerdir. Bunları yalnızca açık rızanızla işleriz. Rızayı ayrı ayrı verir, istediğiniz zaman geri çekebilirsiniz.</li>
 <li>Verilerinizi reklam için kullanmayız, satmayız. Uygulamada reklam, analiz veya izleme aracı yoktur.</li>
 <li>Verilerinizi uygulama içinden silebilirsiniz (bkz. <a href="/hesap-silme/">Hesap ve Veri Silme</a> ve 10. bölüm).</li>
@@ -213,8 +213,8 @@
 </table></div>
 <p>Fedmode kamera, konum, mikrofon, kişiler veya depolama izni istemez. Fotoğrafı çekmek veya seçmek için Android'in kendi kamera ve fotoğraf seçicisi kullanılır.</p>
 <h2 id="s-5-yapay-zeka-ozellikleri-ve-gonderilen-veri">5. Yapay zekâ özellikleri ve gönderilen veri</h2>
-<p>Fedmode'un telefonunuzdan internete çıkan tek isteği, yapay zekâ sağlayıcısına (Anthropic, PBC, ABD) giden HTTPS istekleridir. Başka hiçbir sunucuya, reklam, analiz, çökme raporu veya ödeme servisine veri gönderilmez.</p>
-<p>Sağlayıcı, Fedmode adına isteği işleyip yanıt döndürür. Taraflar arasındaki hukuki ilişki: [AI_SAGLAYICI_DPA]. Sağlayıcıda verinin saklanıp saklanmadığı ve ne kadar saklandığı: [VERI_SAKLAMA_SURESI]. Sağlayıcının kendi şartları da geçerlidir.</p>
+<p>Fedmode'un telefonunuzdan internete çıkan tek isteği, ABD'deki yapay zekâ hizmet sağlayıcısına giden HTTPS istekleridir. Başka hiçbir sunucuya, reklam, analiz, çökme raporu veya ödeme servisine veri gönderilmez.</p>
+<p>Sağlayıcı, Fedmode adına isteği işleyip yanıt döndürür. Taraflar arasındaki hukuki ilişki: [AI_SAGLAYICI_DPA]. Sağlayıcı istekleri ve cevapları en geç 30 gün içinde siler. Kötüye kullanım tespit ederse en çok 2 yıl, yasa gerektirirse o süre kadar tutabilir. Fedmode'un kendisi bu istekleri saklamaz. Sağlayıcının kendi şartları da geçerlidir.</p>
 <p>Her istek yalnızca bir özelliği çalıştırmak için gönderilir:</p>
 <div class="table-wrap" role="region" aria-label="Tablo 4" tabindex="0"><table>
 <thead>
@@ -233,7 +233,7 @@
 <td>Yazdığınız öğün açıklaması</td>
 </tr>
 <tr>
-<td>Plan notları (ilk kurulumda "Planın hazırlanıyor")</td>
+<td>Plan notları (yalnızca haftalık program onayını verdiyseniz)</td>
 <td>Ad, hedef, yaş, boy, kilo, hedef kilo, kalori/protein/su hedefi, engeller, hedefler, "neden" notu, günlük sosyal medya süresi ve seçtiğiniz uygulamalar</td>
 </tr>
 <tr>
@@ -325,7 +325,7 @@
 <ul>
 <li>Health Connect'ten okunan veriler telefonunuzda saklanır ve uygulamanın ekranlarında, hedef hesabında ve dakika kazanımında kullanılır.</li>
 <li>Bu verilerden adım, mesafe, aktif kalori, antrenman, uyku, su ve kilo, siz izin verdiyseniz kullanıcıya dönük özellikleri sağlamak için (koç yanıtı, motivasyon notu, haftalık içgörü, program) yapay zekâ sağlayıcısına özet olarak gönderilir (5. bölüm).</li>
-<li>Fedmode'un Health Connect'e yazdıkları, siz "Health Connect'e geri yaz" anahtarını açtıysanız yapılır. Anahtarı Profil › Bağlantılar'dan kapatabilirsiniz.</li>
+<li>Fedmode'un Health Connect'e yazdıkları, siz "Health Connect'e yaz" anahtarını açtıysanız yapılır; anahtar başta kapalıdır. Anahtarı Ben › Ayarlar › Sağlık verileri'nden kapatabilirsiniz.</li>
 </ul>
 <h3 id="s-63-snrl-kullanm-beyan-limited-use">6.3 Sınırlı Kullanım Beyanı (Limited Use)</h3>
 <p>Fedmode'un Health Connect'ten aldığı bilgilerin kullanımı, Sınırlı Kullanım gereklilikleri dahil olmak üzere Google Play Kullanıcı Verileri Politikası'na uygun olacaktır. (The use of information received from Health Connect will adhere to the Google Play User Data Policy, including the Limited Use requirements.) Özellikle:</p>
@@ -363,8 +363,8 @@
 </thead>
 <tbody>
 <tr>
-<td>Anthropic, PBC</td>
-<td>Yapay zekâ hizmet sağlayıcısı (veri işleyen; [AI_SAGLAYICI_DPA] sözleşmesi kapsamında)</td>
+<td>Yapay zekâ hizmet sağlayıcımız</td>
+<td>Fotoğraf ve metinden cevap üreten hizmet (veri işleyen; [AI_SAGLAYICI_DPA] sözleşmesi kapsamında)</td>
 <td>Amerika Birleşik Devletleri</td>
 <td>5. bölümdeki özellikleri kullandığınızda</td>
 </tr>
@@ -461,8 +461,8 @@
 </tr>
 <tr>
 <td>Yapay zekâ isteklerinin sağlayıcıdaki kopyası</td>
-<td>Anthropic, PBC (ABD)</td>
-<td>[VERI_SAKLAMA_SURESI]</td>
+<td>Yapay zekâ hizmet sağlayıcısı (ABD)</td>
+<td>En geç 30 gün; hizmet, kötüye kullanım tespit ederse en çok 2 yıl, yasa gerektirirse o süre kadar</td>
 <td>Fedmode'da hesap olmadığı için isteği sizinle eşleştirmek mümkün olmayabilir; bkz. <a href="/hesap-silme/">Hesap ve Veri Silme</a></td>
 </tr>
 <tr>

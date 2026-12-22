@@ -680,6 +680,9 @@ html.theme-switch::view-transition-old(root), html.theme-switch::view-transition
 .sw { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 650; }
 .sw i { width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--rgb), .15); display: block; }
 .sw .c-volt { background: var(--volt); } .sw .c-ink { background: #0B0B0F; } .sw .c-canvas { background: #F3F4F6; }
+.press-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.press-shots .ps-wide { grid-column: 1 / -1; }
+.press-shots img { display: block; width: 100%; height: auto; border-radius: var(--r-m); }
 .logo-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .logo-tile { border-radius: var(--r-m); padding: 28px; display: grid; gap: 14px; justify-items: start; }
 .logo-tile.light { background: #F3F4F6; color: var(--black); box-shadow: inset 0 0 0 1px var(--line); }
@@ -1063,6 +1066,16 @@ main picture img { width: 100%; height: auto; }
   .hx-media { background-image: none !important; }
   .hx-media::after { display: block !important; opacity: 1 !important; }
 }
+
+/* what happens to the data: one statement, three facts */
+.safe { padding-top: 0; }
+.safe-h { font-size: clamp(44px, 8.4vw, 128px); line-height: 1.08; letter-spacing: -.05em; max-width: 11ch; text-wrap: balance; }
+.safe .t-lede { margin-top: clamp(18px, 2vw, 28px); font-size: clamp(19px, 1.7vw, 24px); max-width: 44ch; }
+.safe-f { list-style: none; margin: clamp(36px, 4.6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3.6fr) minmax(0, 3.4fr); gap: 28px clamp(28px, 4vw, 64px); }
+.safe-f li { display: grid; gap: 8px; align-content: start; }
+.safe-f p { color: var(--mute); max-width: 42ch; }
+.safe .more { margin-top: 28px; }
+@media (max-width: 799px) { .safe-f { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 
 /* Lenis 1.3.26 recommended CSS (MIT, darkroom.engineering), copied from the AirviewTR node_modules */
 html.lenis,
