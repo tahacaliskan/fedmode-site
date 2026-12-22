@@ -1,8 +1,7 @@
-/* Fedmode site v3: the parts you can play with. Loaded only on pages that have a [data-play] element.
-   Ball pit (same idea as the app: one ball is one minute), day builder, plate game, "which has more", screen time
+/* Fedmode site v4: the parts you can play with. Loaded only on pages that have a [data-play] element.
+   Plate game, "which has more", screen time
    calculator and the live app in a frame. No cookies, no third party; only the daily plate page (data-daily, on
-   fedmode.app) keeps today's guesses in the browser. Every game works with the keyboard;
-   with reduced motion the balls are placed at once instead of falling. */
+   fedmode.app) keeps today's guesses in the browser. Every game works with the keyboard. */
 (function () {
   'use strict';
   var doc = document;
@@ -14,141 +13,6 @@
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); };
   var css = function (name) { return getComputedStyle(doc.documentElement).getPropertyValue(name).trim(); };
 
-  /* ------------------------------------------------------------ ball pit (position based, settles and then sleeps) */
-  function Pit(canvas, opt) {
-    var me = this, ctx = canvas.getContext('2d'), w = 0, h = 0, dpr = 1, balls = [], raf = 0, last = 0, still = 0;
-    var ptr = null, seen = false, queue = [];
-    var G = 2600, SUB = 2, IT = 5;
-    this.balls = balls;
-
-    function radius() { return Math.max(opt.min || 7, Math.min(typeof opt.max === 'function' ? opt.max(w) : opt.max || 30, Math.sqrt((opt.fill || 0.6) * w * h * 0.82 / (Math.PI * opt.room)))); }
-    function size() {
-      var r = canvas.getBoundingClientRect();
-      if (!r.width || (Math.abs(r.width - w) < 1 && Math.abs(r.height - h) < 1)) { return; }
-      var first = !w, ow = w;
-      w = r.width; h = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      me.r = radius();
-      if (!first) { balls.forEach(function (b) { b.x = b.x / ow * w; b.r = me.r * b.k; }); }
-      wake();
-    }
-    function wall() { return opt.block ? opt.block(w, h) : null; }
-    function step(dt) {
-      var i, j, b, a, n = balls.length, it, cell = me.r * 2.4, box = wall();
-      for (i = 0; i < n; i++) { b = balls[i]; b.px = b.x; b.py = b.y; b.vy += G * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
-      for (it = 0; it < IT; it++) {
-        var grid = {};
-        for (i = 0; i < n; i++) {
-          b = balls[i];
-          var cx = Math.floor(b.x / cell), cy = Math.floor(b.y / cell);
-          for (var gx = cx - 1; gx <= cx + 1; gx++) { for (var gy = cy - 1; gy <= cy + 1; gy++) {
-            var list = grid[gx + ',' + gy]; if (!list) { continue; }
-            for (j = 0; j < list.length; j++) {
-              a = list[j];
-              var dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r, d2 = dx * dx + dy * dy;
-              if (d2 >= min * min) { continue; }
-              var d = Math.sqrt(d2) || 0.01, push = (min - d) / d * 0.5;
-              if (d2 === 0) { dx = 0.01; }
-              b.x += dx * push; b.y += dy * push; a.x -= dx * push; a.y -= dy * push;
-            }
-          } }
-          (grid[cx + ',' + cy] = grid[cx + ',' + cy] || []).push(b);
-        }
-        for (i = 0; i < n; i++) {
-          b = balls[i];
-          if (ptr) {
-            var qx = b.x - ptr.x, qy = b.y - ptr.y, qd = Math.sqrt(qx * qx + qy * qy) || 1, qm = b.r + ptr.r;
-            if (qd < qm) { b.x += qx / qd * (qm - qd); b.y += qy / qd * (qm - qd); }
-          }
-          if (box) { /* a round-cornered block (the phone) that balls roll off */
-            var nx = Math.max(box.x + box.c, Math.min(b.x, box.x + box.w - box.c)), ny = Math.max(box.y + box.c, b.y);
-            var bx = b.x - nx, by = b.y - ny, bd = Math.sqrt(bx * bx + by * by), bm = b.r + box.c;
-            if (bd < bm) {
-              if (bd < 0.01) { b.y = box.y - b.r; } else { b.x = nx + bx / bd * bm; b.y = ny + by / bd * bm; }
-            }
-          }
-          if (b.x < b.r) { b.x = b.r; } else if (b.x > w - b.r) { b.x = w - b.r; }
-          if (b.y > h - b.r) { b.y = h - b.r; }
-        }
-      }
-      var top = 0;
-      for (i = 0; i < n; i++) {
-        b = balls[i];
-        b.vx = (b.x - b.px) / dt * 0.985; b.vy = (b.y - b.py) / dt * 0.985;
-        var v = Math.abs(b.vx) + Math.abs(b.vy); if (v > top) { top = v; }
-      }
-      return top;
-    }
-    function paint() {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      balls.forEach(function (b) {
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.97 * (b.pop || 1), 0, 6.2832); ctx.fillStyle = me.colours[b.c]; ctx.fill();
-      });
-    }
-    function frame(t) {
-      raf = 0;
-      if (!seen || !w) { return; }
-      var dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
-      if (queue.length) {
-        var k = Math.max(1, Math.round(queue.length / 14));
-        while (k-- && queue.length) { drop(queue.shift(), false); }
-        still = 0;
-      }
-      var top = 0;
-      for (var s = 0; s < SUB; s++) { top = step(dt / SUB); }
-      paint();
-      still = top < 26 && !ptr ? still + 1 : 0;
-      if (still < 24) { raf = requestAnimationFrame(frame); }
-    }
-    function wake() { still = 0; if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    function settle() { for (var i = 0; i < 260; i++) { step(0.012); } paint(); }
-    function drop(c) {
-      var k = 0.93 + Math.random() * 0.12, r = me.r * k;
-      balls.push({ c: c, k: k, r: r, x: r + Math.random() * (w - 2 * r), y: -r - Math.random() * h * 0.7, vx: (Math.random() - 0.5) * 120, vy: 0 });
-    }
-    /** Brings the pile to exactly these counts: {walk: 5, water: 10}. */
-    this.set = function (want) {
-      var add = [];
-      Object.keys(me.colours).forEach(function (c) {
-        var have = balls.filter(function (b) { return b.c === c; }).length + queue.filter(function (q) { return q === c; }).length, n = want[c] || 0;
-        while (have > n) {
-          var q = queue.lastIndexOf(c);
-          if (q >= 0) { queue.splice(q, 1); } else {
-            var best = -1, y = 1e9;
-            balls.forEach(function (b, i) { if (b.c === c && b.y < y) { y = b.y; best = i; } });
-            balls.splice(best, 1);
-          }
-          have--;
-        }
-        while (have < n) { add.push(c); have++; }
-      });
-      for (var i = add.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = add[i]; add[i] = add[j]; add[j] = t; }
-      queue = queue.concat(add);
-      if (reduce && w) { while (queue.length) { drop(queue.shift()); } settle(); } else { wake(); }
-    };
-    this.tint = function () {
-      me.colours = { base: css(opt.base || '--ball-base'), walk: css('--volt'), water: '#22B8E8', sleep: '#9C8CFF', food: '#FF6A55', mind: '#FFB020' };
-      if (w) { paint(); }
-    };
-    this.tint();
-    size();
-    if ('ResizeObserver' in window) { new ResizeObserver(function () { size(); if (reduce) { settle(); } }).observe(canvas); }
-    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !reduce) { wake(); } }, { rootMargin: '80px' }).observe(canvas);
-    var host = opt.host || canvas;
-    if (!reduce) {
-      host.addEventListener('pointermove', function (e) {
-        var r = canvas.getBoundingClientRect();
-        ptr = { x: e.clientX - r.left, y: e.clientY - r.top, r: opt.push || 46 };
-        if (ptr.y > -60 && ptr.y < h + 60) { wake(); } else { ptr = null; }
-      }, { passive: true });
-      ['pointerleave', 'pointerup', 'pointercancel'].forEach(function (n) { host.addEventListener(n, function () { ptr = null; }); });
-    }
-    pits.push(this);
-  }
-  var pits = [];
-  window.addEventListener('fm-theme', function () { pits.forEach(function (p) { p.tint(); }); });
-
   function roll(el, to) { /* number that counts to its new value */
     var from = parseInt(el.dataset.v || '0', 10), t0 = performance.now();
     el.dataset.v = to; cancelAnimationFrame(el._r);
@@ -159,44 +23,6 @@
       if (k < 1) { el._r = requestAnimationFrame(f); }
     })(t0);
   }
-
-  /* ------------------------------------------------------------ hero: the minutes of the phone, as balls around it */
-  $$('[data-play=hero]').forEach(function (box) {
-    var canvas = $('canvas', box), phone = $('.phone', box);
-    var pit = new Pit(canvas, {
-      room: 59, fill: 0.3, min: 10, max: function (w) { return w < 800 ? 15 : 31; }, host: box, push: 52,
-      block: function (w) {
-        if (w < 800) { return null; } /* narrow screens: the pile lies in front of the phone */
-        var c = canvas.getBoundingClientRect(), p = phone.getBoundingClientRect();
-        return { x: p.left - c.left, y: p.top - c.top, w: p.width, c: Math.min(40, p.width / 5) };
-      }
-    });
-    pit.set({ base: 30, walk: 14, water: 5, sleep: 10 });
-  });
-
-  /* ------------------------------------------------------------ day builder */
-  $$('[data-play=day]').forEach(function (box) {
-    var out = $('[data-total]', box), steps = $('[data-steps]', box), stepsOut = $('[data-steps-out]', box), gain = $('[data-steps-min]', box);
-    var foodNote = $('[data-food-note]', box), sr = $('[data-total-sr]', box), CAP = 180;
-    var pit = new Pit($('canvas', box), { room: 140, fill: 0.8, min: 5, max: 27, base: '--ball-base-ink', push: 40 });
-    function sum() {
-      var c = { base: 30, walk: 0, water: 0, sleep: 0, food: 0, mind: 0 };
-      var n = parseInt(steps.value, 10), m = Math.min(30, Math.floor(n / 400));
-      c.walk += m;
-      $$('input[data-min]:checked', box).forEach(function (i) { if (c[i.dataset.src] !== undefined) { c[i.dataset.src] += parseInt(i.dataset.min, 10); } });
-      var total = Object.keys(c).reduce(function (a, k) { return a + c[k]; }, 0);
-      stepsOut.textContent = fmt(n); gain.textContent = '+' + m;
-      steps.style.setProperty('--p', (n / steps.max * 100) + '%');
-      steps.setAttribute('aria-valuetext', fmt(n));
-      roll(out, Math.min(CAP, total)); sr.textContent = Math.min(CAP, total) + ' ' + W.day_unit;
-      pit.set(c);
-    }
-    box.addEventListener('input', function (e) {
-      if (e.target.dataset.src === 'none') { foodNote.hidden = !e.target.checked; }
-      sum();
-    });
-    sum();
-  });
 
   /* ------------------------------------------------------------ plates: data shared with the app */
   var plates = null;
@@ -215,6 +41,7 @@
     var img = $('[data-dish]', box), dial = $('[data-dial]', box), range = $('input[type=range]', box), val = $('[data-value]', box);
     var go = $('[data-guess]', box), log = $('[data-log]', box), msg = $('[data-msg]', box), end = $('[data-end]', box), ask = $('[data-ask]', box);
     var TRIES = 4, MIN = 50, MAX = 1200, list, index, day, dish, guesses, angle;
+    function left() { var n = TRIES - guesses.length; return n + ' ' + (n === 1 && W.tries1 ? W.tries1 : W.tries); }
     /* daily page: one plate a day, the same one as in the app; a reload does not give a second chance */
     var daily = box.hasAttribute('data-daily'), KEY = 'fm-plate';
     function saved() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
@@ -262,7 +89,7 @@
       guesses.push(g); over = k === 2 || guesses.length >= TRIES;
       if (daily) { showRun(save(over ? k === 2 : undefined).run); }
       if (over) { finish(k === 2); $('[data-share]', end).focus({ preventScroll: true }); return; }
-      msg.textContent = (TRIES - guesses.length) + ' ' + W.tries;
+      msg.textContent = left();
     });
     range.addEventListener('input', function () { setValue(parseInt(range.value, 10)); });
     if ($('[data-next]', box)) { $('[data-next]', box).addEventListener('click', function () { index = (index + 5) % list.length; day = null; start(); range.focus({ preventScroll: true }); }); }
@@ -294,7 +121,7 @@
         var s = daily ? saved() : {};
         if (s.day === day && s.g) {
           guesses = s.g; guesses.forEach(mark); showRun(s.run);
-          if (s.over) { finish(s.won); } else { msg.textContent = (TRIES - guesses.length) + ' ' + W.tries; }
+          if (s.over) { finish(s.won); } else { msg.textContent = left(); }
         }
       }).catch(function () {});
     };

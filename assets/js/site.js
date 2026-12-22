@@ -1,4 +1,4 @@
-/* Fedmode site v3: progressive enhancement only. No cookies, no third-party requests (theme.js keeps the appearance choice).
+/* Fedmode site v4: progressive enhancement only. No cookies, no third-party requests (theme.js keeps the appearance choice).
    Source: 05_website/_build/src/site.js (copied by build.py). Without this file every page still works:
    the menu button is a link to the footer navigation, the waitlist form falls back to mailto,
    the film play button links to the mp4 and all content is visible.
@@ -215,6 +215,45 @@
     });
   });
 
+  /* ------------------------------------------------------------ hero: the pour plays once, then a sharp still takes over */
+  var hero = doc.querySelector('[data-hero]');
+  if (hero) {
+    var media = hero.querySelector('.hx-media'), clip = null;
+    var tallHero = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
+    var net = navigator.connection || {};
+    var isDark = function () { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; };
+    var settle = function () {
+      media.classList.add('is-done');
+      if (clip) { var c = clip; clip = null; setTimeout(function () { c.pause(); c.remove(); }, 600); }
+    };
+    if (reduce || net.saveData || /2g/.test(net.effectiveType || '')) { settle(); } else {
+      clip = doc.createElement('video');
+      clip.muted = true; clip.playsInline = true; clip.setAttribute('playsinline', ''); clip.setAttribute('aria-hidden', 'true'); clip.tabIndex = -1; clip.preload = 'auto';
+      clip.src = hero.getAttribute('data-v-' + (isDark() ? 'd' : 'l') + (tallHero.matches ? 't' : ''));
+      clip.addEventListener('playing', function () { media.classList.add('is-playing'); });
+      clip.addEventListener('ended', settle);
+      clip.addEventListener('error', settle);
+      media.appendChild(clip);
+      var go = clip.play(); if (go && go.catch) { go.catch(settle); }
+      setTimeout(function () { if (!media.classList.contains('is-playing')) { settle(); } }, 5000);
+    }
+    /* the still for the new look or shape is already the right one: CSS picks it */
+    window.addEventListener('fm-theme', settle);
+    tallHero.addEventListener('change', settle);
+  }
+
+  /* ------------------------------------------------------------ rail: arrows move one card, and rest at the ends */
+  doc.querySelectorAll('[data-rail]').forEach(function (box) {
+    var track = box.querySelector('[data-rail-track]'), prev = box.querySelector('[data-rail-prev]'), next = box.querySelector('[data-rail-next]');
+    var cards = track.children, step = function (d) { track.scrollBy({ left: d * (cards[1].offsetLeft - cards[0].offsetLeft), behavior: reduce ? 'auto' : 'smooth' }); };
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    var ends = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { (x.target === cards[0] ? prev : next).disabled = x.intersectionRatio > 0.96; });
+    }, { root: track, threshold: [0, 0.5, 0.96, 0.97, 1] });
+    ends.observe(cards[0]); ends.observe(cards[cards.length - 1]);
+  });
+
   /* ------------------------------------------------------------ motion engine (after first paint) */
   if (reduce) { return; }
   var booted = false;
@@ -264,25 +303,14 @@
         gsap.fromTo(frame, { scale: 0.95 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'top 35%', scrub: true } });
       });
     }
-    /* the sheet below recedes while the next one slides over it: shows that they are layers of one day */
-    var sheets = gsap.utils.toArray('[data-sheet]');
-    if (window.matchMedia('(min-width: 900px) and (min-height: 620px)').matches) {
-      sheets.forEach(function (sh, i) {
-        if (i === sheets.length - 1) { return; }
-        gsap.to(sh.querySelector('.sheet-in'), { scale: 0.9, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: sheets[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
-      });
-    }
-    /* the plate turns as you scroll: the same gesture as in the app */
-    doc.querySelectorAll('[data-spin]').forEach(function (el) {
-      gsap.fromTo(el, { rotation: -50 }, { rotation: 46, ease: 'none', scrollTrigger: { trigger: el.closest('article'), start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    /* the hero steps back while the page slides over it */
+    var hx = doc.querySelector('.hx-in');
+    if (hx) { gsap.to(hx, { y: -70, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.over', start: 'top 92%', end: 'top 34%', scrub: true } }); }
+    /* the night photo opens to full width as it arrives */
+    doc.querySelectorAll('[data-zoom]').forEach(function (el) {
+      gsap.fromTo(el, { scale: 0.93 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: true } });
     });
-    /* steps are counted while the number comes in */
-    doc.querySelectorAll('[data-count]').forEach(function (el) {
-      var to = parseInt(el.dataset.count, 10), loc = root.lang === 'en' ? 'en-US' : 'tr-TR', o = { v: 0 };
-      if (el.getBoundingClientRect().top < vh) { return; }
-      gsap.to(o, { v: to, ease: 'none', onUpdate: function () { el.textContent = Math.round(o.v).toLocaleString(loc); },
-        scrollTrigger: { trigger: el.closest('[data-sheet]') || el, start: 'top 75%', end: 'top 8%', scrub: 0.4 } });
-    });
+    doc.querySelectorAll('[data-tank]').forEach(function (tk) { tank(gsap, tk); });
     /* the first ScrollTrigger refresh cancels a native smooth scroll that the same tap started: resume it */
     if (!lenis) {
       ST.addEventListener('refresh', function () {
@@ -291,6 +319,49 @@
     }
     doc.addEventListener('toggle', function () { if (lenis) { lenis.resize(); } ST.refresh(); }, true);
     if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(function () { ST.refresh(); }); }
+  }
+  /* The tray: scroll drops the minutes in, one group per step, then spends them. Frames are rendered 3D pictures drawn on a canvas;
+     the counter is the number of balls in the tray on that frame (from the simulation). */
+  function tank(gsap, tk) {
+    var count = tk.dataset.count.split(' ').map(Number), n = count.length;
+    var cv = tk.querySelector('[data-tank-canvas]'), ctx = cv.getContext('2d'), num = tk.querySelector('[data-tank-num]'), end = tk.querySelector('.tk-end');
+    var steps = Array.prototype.slice.call(tk.querySelectorAll('.tk-step'));
+    var MARK = [0, 28, 55, 66, 92, 114, 128, n - 1, n - 1]; /* frame where each group has landed */
+    var path = '/assets/r3/tank/' + (window.innerWidth < 900 ? 's/' : ''), pics = [], shown = -1, on = -1, want = 0, s = { p: 0 };
+    function nearest(f) { for (var d = 0; d < n; d++) { if (pics[f - d]) { return f - d; } if (pics[f + d]) { return f + d; } } return -1; }
+    function draw() {
+      var f = nearest(want); if (f < 0 || f === shown) { return; }
+      var im = pics[f];
+      if (shown < 0) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; tk.classList.add('is-live'); }
+      shown = f; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0);
+    }
+    function load(list) {
+      var i = 0;
+      function one() {
+        if (i >= list.length) { return; }
+        var f = list[i++], im = new Image();
+        im.decoding = 'async'; im.src = path + f + '.webp';
+        im.decode().then(function () { pics[f] = im; draw(); one(); }, one);
+      }
+      for (var k = 0; k < 6; k++) { one(); }
+    }
+    function render() {
+      var x = Math.min(steps.length - 1e-6, s.p * steps.length), i = Math.floor(x), t = x - i;
+      var move = Math.min(1, t / 0.82); /* each group rests before the next one falls */
+      want = Math.round(MARK[i] + (MARK[i + 1] - MARK[i]) * move);
+      draw();
+      num.textContent = count[want];
+      var last = i === steps.length - 1, a = last ? Math.min(1, t / 0.3) : 0;
+      end.style.opacity = a; cv.style.opacity = last ? 1 - Math.max(0, (t - 0.12) / 0.3) : 1;
+      if (i !== on) { on = i; steps.forEach(function (el, k) { el.classList.toggle('is-on', k === i); el.classList.toggle('is-past', k < i); }); }
+    }
+    var coarse = [], rest = [];
+    for (var f = 0; f < n; f++) { (f % 6 === 0 || f === n - 1 ? coarse : rest).push(f); }
+    /* every sixth frame when the section is near, the others once the visitor really scrolls towards it */
+    ST.create({ trigger: tk, start: 'top bottom+=120%', once: true, onEnter: function () { load(coarse); } });
+    ST.create({ trigger: tk, start: 'top bottom-=6%', once: true, onEnter: function () { load(rest); } });
+    gsap.to(s, { p: 1, ease: 'none', onUpdate: render, scrollTrigger: { trigger: tk, start: 'top top', end: 'bottom bottom', scrub: 0.35 } });
+    render();
   }
   if (fine) {
     var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1500); };
