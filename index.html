@@ -126,18 +126,18 @@
 <section class="sec sec-wl" aria-labelledby="wl-h"><div class="wrap">
 <div class="wl-panel" data-reveal>
 <div class="wl-copy"><h2 class="t-h1" id="wl-h">Önce kendini besle, sonra akışını.</h2><p class="t-lede">Fedmode yakında Google Play’de. Yayınlandığında haber verelim.</p></div>
-<form class="wl" id="bekleme-listesi" method="dialog" data-waitlist data-endpoint="" data-mail="destek@fedmode.com" data-mail-subject="Fedmode bekleme listesi" data-mail-body="Fedmode yayınlandığında haber verin. Ticari elektronik ileti onayı veriyorum. E-posta adresim:" data-msg-ok="Teşekkürler. Fedmode yayınlandığında sana haber vereceğiz." data-msg-err="Gönderilemedi. Biraz sonra tekrar dene ya da e-posta ile yaz." data-msg-mail="E-posta uygulaman açılıyor. Mesajı gönderince kaydın tamamlanır.">
+<form class="wl" id="bekleme-listesi" method="dialog" data-waitlist data-endpoint="https://form.fedmode.com/" data-mail="destek@fedmode.com" data-mail-subject="Fedmode bekleme listesi" data-mail-body="Fedmode yayınlandığında haber verin. Ticari elektronik ileti onayı veriyorum. E-posta adresim:" data-msg-ok="Teşekkürler. Fedmode yayınlandığında sana haber vereceğiz." data-msg-err="Gönderilemedi. Biraz sonra tekrar dene ya da e-posta ile yaz." data-msg-mail="E-posta uygulaman açılıyor. Mesajı gönderince kaydın tamamlanır.">
 <input type="hidden" name="subject" value="Fedmode bekleme listesi"><input type="hidden" name="body" value="Fedmode yayınlandığında haber verin. Ticari elektronik ileti onayı veriyorum. E-posta adresim:">
 <h3 class="wl-h">Yayınlandığında haber ver</h3>
 <div class="wl-row">
-<div class="wl-field"><label class="lbl" for="wl-email">E-posta adresin</label><input id="wl-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="ad@ornek.com"></div>
+<div class="wl-field"><label class="lbl" for="wl-email">E-posta adresin</label><input id="wl-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" title="ad@ornek.com" placeholder="ad@ornek.com"></div>
 <div class="trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 <input type="hidden" name="lang" value="tr">
 <button class="btn btn-ink btn-go" type="submit"><span>Bekleme listesine katıl</span><span class="ico" aria-hidden="true"><svg width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></button>
 <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Fedmode tarafından, Fedmode Google Play’de yayınlandığında bana tek bir duyuru e-postası gönderilmesini onaylıyorum. (<a href="/ticari-ileti/">Ticari elektronik ileti onayı</a>)</span></label>
 </div>
 <div class="form-msg" role="status" aria-live="polite"></div>
-<p class="fine">Onayı istediğin zaman geri alabilirsin; her e-postada tek tıkla çıkış bağlantısı olur. E-posta adresin yalnızca yayın duyurusu için kullanılır ve duyurudan sonra silinir. Form sağlayıcısı, saklama süresi ve hakların <a href="/kvkk/">KVKK aydınlatma metninde</a> (Web sitesi bekleme listesi).</p>
+<p class="fine">Onayını istediğin zaman geri alabilirsin: destek@fedmode.com adresine yazman yeter. E-posta adresin yalnızca yayın duyurusu için kullanılır, Cloudflare’in Avrupa Birliği’ndeki sunucularında saklanır ve duyurudan sonra silinir. Saklama süresi ve hakların <a href="/kvkk/">KVKK aydınlatma metninde</a> (Web sitesi bekleme listesi).</p>
 <p class="fine">Form çalışmıyor mu? <a href="mailto:destek@fedmode.com?subject=Fedmode%20bekleme%20listesi">E-posta gönder</a>.</p>
 </form>
 <p class="wl-meta">Android için, Türkçe ve İngilizce. 18 yaş ve üstü.</p>

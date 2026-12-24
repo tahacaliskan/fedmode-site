@@ -64,7 +64,7 @@
 <div class="doc"><div class="prose"><p class="draft" role="note">Draft, not in force. This text describes the app as it will be at release (it applies once release gates G1-G14 are closed) and will be reviewed by a lawyer first. Fields in square brackets will be filled in. The Turkish text is the master.</p><p>Effective date: [YURURLUK_TARIHI] · App: Fedmode (Android, package com.fedmode.fedmode) · Section numbers match the Turkish text.</p>
 <h2 id="s-1-summary">1. Summary</h2>
 <ul>
-<li>We store none of the data you keep in the app. Fedmode has no accounts and no server of its own; your records stay on your phone and never come to us.</li>
+<li>We store none of the data you keep in the app. Fedmode has no accounts and no Fedmode server for your app data; your records stay on your phone and never come to us. The e-mail address you enter on the website waitlist is the exception (section 8).</li>
 <li>The only data that leaves the phone is for the AI features. When you use them, the data listed in section 5 is sent to our AI service provider in the United States.</li>
 <li>Health data is sensitive personal data. We process it only with your explicit consent, given separately and withdrawable at any time.</li>
 <li>We do not use your data for advertising and we do not sell it. The app has no ads, analytics or tracking tools.</li>
@@ -133,7 +133,7 @@
 <td>You</td>
 </tr>
 <tr>
-<td>Website waitlist: your e-mail address (on the website only, not in the app)</td>
+<td>Website waitlist: your e-mail address, the language of the form and your consent record (on the website only, not in the app)</td>
 <td>Send one announcement e-mail when Fedmode is released, nothing else</td>
 <td>You, on the site</td>
 </tr>
@@ -310,7 +310,7 @@
 <li>We do not sell this data to data brokers, advertising platforms, information resellers or other third parties.</li>
 <li>We do not use this data for credit-worthiness or lending decisions.</li>
 <li>We do not transfer this data to third parties except as needed to provide the user-facing feature you asked for. The only such transfer is to the AI provider, with your explicit consent (section 5). Otherwise a transfer happens only for security, legal compliance, or with your explicit, informed consent.</li>
-<li>Fedmode has no server of its own, so our staff do not read your Health Connect data. If a server is added later, human access will be only with your explicit permission, for security or legal compliance, or for aggregated, de-identified internal operations, and this policy will be updated first.</li>
+<li>Fedmode has no server for app data, so our staff do not read your Health Connect data. If a server is added later, human access will be only with your explicit permission, for security or legal compliance, or for aggregated, de-identified internal operations, and this policy will be updated first.</li>
 <li>The data is not used for medical diagnosis, treatment or insurance assessment.</li>
 <li>Health Connect data is not used by the AI provider to train models; this is written into the contract ([AI_SAGLAYICI_DPA]).</li>
 </ol>
@@ -344,15 +344,15 @@
 <td>When you use the section 5 features</td>
 </tr>
 <tr>
-<td>[FORM_SAGLAYICISI]</td>
+<td>Cloudflare, Inc.</td>
 <td>Processes the waitlist form on the website (processor)</td>
-<td>[FORM_SAGLAYICISI_ULKESI]</td>
+<td>Based in the United States; the record stays on servers in the European Union</td>
 <td>Only when you enter your e-mail on the website waitlist</td>
 </tr>
 </tbody>
 </table></div>
 <p>There are no other recipients. Data on your phone does not come to Fedmode. Google Play distributes the app and manages subscriptions; that is a relationship between you and Google.</p>
-<p>The transfer abroad follows Article 9 of Law 6698. Basis: Board standard contract (signed and notified to the Authority) + explicit consent under art. 6; the AI features are not released until the standard contract has been notified. Explicit consent alone is not treated as the basis for a continuing transfer; it is taken in addition to the standard contract, for the processing of special-category data. You do not have to accept it; if you do not, the AI features are unavailable (section 5). The same article applies to the waitlist form provider; joining the waitlist is optional.</p>
+<p>The transfer abroad follows Article 9 of Law 6698. Basis: Board standard contract (signed and notified to the Authority) + explicit consent under art. 6; the AI features are not released until the standard contract has been notified. Explicit consent alone is not treated as the basis for a continuing transfer; it is taken in addition to the standard contract, for the processing of special-category data. You do not have to accept it; if you do not, the AI features are unavailable (section 5). The same article applies to the waitlist form provider; joining the waitlist is optional. To stop large numbers of attempts from one place, your IP address is held in memory for a short time and is not stored.</p>
 <h2 id="s-9-legal-bases">9. Legal bases</h2>
 <div class="table-wrap" role="region" aria-label="Table 6" tabindex="0"><table>
 <thead>
@@ -442,10 +442,10 @@
 <td>By request</td>
 </tr>
 <tr>
-<td>Website waitlist: e-mail address and consent record</td>
-<td>[FORM_SAGLAYICISI] and the [SIRKET_UNVANI] mail system</td>
-<td>Deleted after the release announcement is sent, or if no announcement is made within 12 months of consent. The consent record is kept at İYS and by us for one year after consent ends</td>
-<td>One-click unsubscribe link in every e-mail, or info@fedmode.com; İYS</td>
+<td>Website waitlist: e-mail address, language of the form and consent record (date and time, text version)</td>
+<td>Cloudflare, Inc. (servers in the European Union); the [SIRKET_UNVANI] mail system if you joined by e-mail</td>
+<td>Deleted after the release announcement is sent. If no announcement is made within 12 months of consent, the address and the consent record are both deleted. If the announcement is sent, the consent record is kept at İYS and by us for one year after consent ends. A deleted record leaves Cloudflare's recovery copy within 30 days</td>
+<td>info@fedmode.com; the one-click unsubscribe link in the announcement e-mail; İYS</td>
 </tr>
 <tr>
 <td>Website server logs</td>
@@ -460,7 +460,7 @@
 <ul>
 <li>AI requests are sent encrypted over HTTPS.</li>
 <li>Data on the phone is protected by Android app isolation, with no extra encryption. Protect your phone with a screen lock.</li>
-<li>With no Fedmode server there is no Fedmode database to leak. Processing at the provider is subject to the provider's security.</li>
+<li>There is no Fedmode server for your app data and no Fedmode database of it to leak. The website waitlist is kept in a separate database at Cloudflare and holds only the information listed in section 10. Processing at the providers is subject to their security.</li>
 <li>If a breach occurs we notify you and the Authority in the legal time and manner.</li>
 </ul>
 <h2 id="s-12-children-and-age-limit">12. Children and age limit</h2>
@@ -478,7 +478,7 @@
 <li>E-mail with a secure electronic signature to kvkk@fedmode.com.</li>
 </ol>
 <p>Include your name, T.C. ID number (passport/nationality number for foreigners), address for notices, contact details and request. We may need to verify your identity.</p>
-<p>Because there are no accounts and no servers, Fedmode usually holds no record matching your identity; access to and deletion of data on your phone is through the app. We will answer with that explanation.</p>
+<p>Because there are no accounts and your app data does not come to us, Fedmode usually holds no record matching your identity, apart from an e-mail address you entered on the waitlist; access to and deletion of data on your phone is through the app. We will answer with that explanation.</p>
 <p>We conclude requests as soon as possible and within thirty days at the latest, free of charge, unless the work requires a cost, in which case the Board's tariff may apply. If you find the answer insufficient, you may complain to the Personal Data Protection Board within thirty days of learning the answer, and in any case within sixty days of your application (art. 14).</p>
 <h2 id="s-14-advertising-and-sale">14. Advertising and sale</h2>
 <p>We do not use your data for ads, sell it or rent it. There are no ads in the app. We send no marketing messages other than the waitlist: if you enter your e-mail on the website waitlist, we send one announcement e-mail when Fedmode is released, with your separate consent (<a href="/en/commercial-messages/">Consent to Commercial Electronic Messages</a>). Every e-mail has a one-click unsubscribe link. Any other marketing message needs a separate consent.</p>

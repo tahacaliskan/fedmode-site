@@ -126,18 +126,18 @@
 <section class="sec sec-wl" aria-labelledby="wl-h"><div class="wrap">
 <div class="wl-panel" data-reveal>
 <div class="wl-copy"><h2 class="t-h1" id="wl-h">Feed yourself first, then your feed.</h2><p class="t-lede">Fedmode is coming soon to Google Play. We will tell you when it is out.</p></div>
-<form class="wl" id="bekleme-listesi" method="dialog" data-waitlist data-endpoint="" data-mail="info@fedmode.com" data-mail-subject="Fedmode waitlist" data-mail-body="Please tell me when Fedmode is released. I consent to a commercial e-mail about the release. My e-mail address:" data-msg-ok="Thank you. We will tell you when Fedmode is released." data-msg-err="It could not be sent. Try again in a moment or write to us by e-mail." data-msg-mail="Your mail app is opening. Send the message to finish signing up.">
+<form class="wl" id="bekleme-listesi" method="dialog" data-waitlist data-endpoint="https://form.fedmode.com/" data-mail="info@fedmode.com" data-mail-subject="Fedmode waitlist" data-mail-body="Please tell me when Fedmode is released. I consent to a commercial e-mail about the release. My e-mail address:" data-msg-ok="Thank you. We will tell you when Fedmode is released." data-msg-err="It could not be sent. Try again in a moment or write to us by e-mail." data-msg-mail="Your mail app is opening. Send the message to finish signing up.">
 <input type="hidden" name="subject" value="Fedmode waitlist"><input type="hidden" name="body" value="Please tell me when Fedmode is released. I consent to a commercial e-mail about the release. My e-mail address:">
 <h3 class="wl-h">Get told when it is out</h3>
 <div class="wl-row">
-<div class="wl-field"><label class="lbl" for="wl-email">Your e-mail address</label><input id="wl-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="name@example.com"></div>
+<div class="wl-field"><label class="lbl" for="wl-email">Your e-mail address</label><input id="wl-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" title="name@example.com" placeholder="name@example.com"></div>
 <div class="trap" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 <input type="hidden" name="lang" value="en">
 <button class="btn btn-ink btn-go" type="submit"><span>Join the waitlist</span><span class="ico" aria-hidden="true"><svg width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></button>
 <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree that Fedmode may send me one announcement e-mail when Fedmode is released on Google Play. (<a href="/en/commercial-messages/">Consent to commercial e-mails</a>)</span></label>
 </div>
 <div class="form-msg" role="status" aria-live="polite"></div>
-<p class="fine">You can withdraw consent at any time; every e-mail has a one-click unsubscribe link. Your address is used only for the release announcement and is deleted after it. The form provider, retention and your rights are in the <a href="/en/privacy/">privacy policy</a> (Website waitlist).</p>
+<p class="fine">You can withdraw consent at any time: just write to info@fedmode.com. Your address is used only for the release announcement, is stored on Cloudflare servers in the European Union and is deleted after it. Retention and your rights are in the <a href="/en/privacy/">privacy policy</a> (Website waitlist).</p>
 <p class="fine">Form not working? <a href="mailto:info@fedmode.com?subject=Fedmode%20waitlist">Send an e-mail</a>.</p>
 </form>
 <p class="wl-meta">For Android. Ages 18 and up.</p>
