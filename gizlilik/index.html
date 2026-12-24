@@ -64,8 +64,8 @@
 <div class="doc"><div class="prose"><p class="draft" role="note">Taslak, yayında değildir. Bu metin, uygulamanın yayın öncesi hâlini anlatır (yayın kapıları G1-G14 kapanınca geçerli olur) ve yayından önce bir avukat tarafından gözden geçirilecektir. Köşeli parantezli alanlar doldurulacak.</p><p>Yürürlük tarihi: [YURURLUK_TARIHI] · Uygulama: Fedmode (Android, paket adı com.fedmode.fedmode) · Dil: Türkçe (İngilizce çeviri: <a href="/en/privacy/">Privacy Policy</a>)</p>
 <h2 id="s-1-ksa-ozet">1. Kısa özet</h2>
 <ul>
-<li>Uygulamadaki hiçbir verinizi saklamayız. Fedmode'da hesap yoktur ve uygulama verileriniz için bir Fedmode sunucusu yoktur; kayıtlarınız telefonunuzda durur, bize gelmez. Web sitesindeki bekleme listesine yazdığınız e-posta adresi bunun dışındadır (8. bölüm).</li>
-<li>Telefondan dışarı çıkan tek veri akışı yapay zekâ özellikleridir. Bu özellikleri kullandığınızda ilgili veriler, Amerika Birleşik Devletleri'ndeki yapay zekâ hizmet sağlayıcımıza gönderilir. Bunun ne zaman ve hangi veriyle olduğu 5. bölümde tek tek yazılıdır.</li>
+<li>Uygulamadaki hiçbir verinizi saklamayız. Fedmode'da hesap yoktur; kayıtlarınız telefonunuzda durur. Yapay zekâ istekleri ve abonelik kontrolü sunucumuzdan geçer, ama orada içerik saklanmaz ve günlüğe yazılmaz (5. bölüm). Web sitesindeki bekleme listesine yazdığınız e-posta adresi bunun dışındadır (8. bölüm).</li>
+<li>Telefondan dışarı iki şey çıkar. Yapay zekâ özelliklerini kullandığınızda ilgili veriler, sunucumuz üzerinden Amerika Birleşik Devletleri'ndeki yapay zekâ hizmet sağlayıcımıza gönderilir. Abone olduysanız Google Play'in verdiği satın alma kodu, aboneliğin geçerli olup olmadığını Google'a sormak için sunucumuza gelir. Ne zaman ve hangi veriyle olduğu 5. bölümde tek tek yazılıdır.</li>
 <li>Sağlık verileriniz özel nitelikli kişisel verilerdir. Bunları yalnızca açık rızanızla işleriz. Rızayı ayrı ayrı verir, istediğiniz zaman geri çekebilirsiniz.</li>
 <li>Verilerinizi reklam için kullanmayız, satmayız. Uygulamada reklam, analiz veya izleme aracı yoktur.</li>
 <li>Verilerinizi uygulama içinden silebilirsiniz (bkz. <a href="/hesap-silme/">Hesap ve Veri Silme</a> ve 10. bölüm).</li>
@@ -114,7 +114,7 @@
 <li>Öğün fotoğrafları (uzun kenarı en çok 1400 piksel olacak şekilde küçültülmüş kopyalar).</li>
 <li>Ana ekran widget'ları ve koruma servisi için gereken kısa özetler (kalan kalori, kalan dakika, selamlama, günün cümlesi gibi).</li>
 </ul>
-<p>Bu veriler Fedmode'a veya bir sunucuya gönderilmez. Verileri biz görmeyiz.</p>
+<p>Bu veriler telefonunuzda durur. Yalnızca bir yapay zekâ özelliğini kullandığınızda, o özellik için gereken kısım gönderilir (5. bölüm). Bu kayıtları biz görmeyiz.</p>
 <p>Android'in yedekleme ayarınız açıksa, uygulama verisi Google yedeğinize girebilir. Bu, Google ile aranızdaki bir ilişkidir ve Android ayarlarından yönetilir.</p>
 <h2 id="s-4-hangi-veriyi-neden-isleriz">4. Hangi veriyi neden işleriz</h2>
 <div class="table-wrap" role="region" aria-label="Tablo 2" tabindex="0"><table>
@@ -139,7 +139,7 @@
 <tr>
 <td>Su, adım, mesafe, antrenman, uyku, kilo</td>
 <td>Hedef takibi, dakika kazanımı, koç yanıtları</td>
-<td>Sizin girişiniz; isterseniz Health Connect</td>
+<td>Sizin girişiniz; adım için izin verirseniz telefonun adım sensörü; isterseniz Health Connect</td>
 </tr>
 <tr>
 <td>Ruh hâli, enerji, stres, istek notları</td>
@@ -155,6 +155,11 @@
 <td>Koç sohbeti</td>
 <td>Soru yanıtlamak</td>
 <td>Sizin girişiniz</td>
+</tr>
+<tr>
+<td>Satın alma kodu ve abonelik durumu (yalnızca abone olduysanız)</td>
+<td>Aboneliğin ödendiğini Google'a sormak, Pro'yu açmak, bir aboneliğin günlük yapay zekâ kullanımını sınırlamak</td>
+<td>Google Play</td>
 </tr>
 <tr>
 <td>Bildirim ayarları ve saatleriniz</td>
@@ -180,7 +185,15 @@
 <tbody>
 <tr>
 <td>İnternet</td>
-<td>Yapay zekâ isteklerini göndermek</td>
+<td>Yapay zekâ isteklerini ve abonelik kontrolünü göndermek</td>
+</tr>
+<tr>
+<td>Google Play faturalandırma</td>
+<td>Pro'yu Google Play üzerinden satmak</td>
+</tr>
+<tr>
+<td>Fiziksel aktivite</td>
+<td>Telefonun adım sensöründen adımınızı saymak</td>
 </tr>
 <tr>
 <td>Bildirimler</td>
@@ -214,7 +227,9 @@
 </table></div>
 <p>Fedmode kamera, konum, mikrofon, kişiler veya depolama izni istemez. Fotoğrafı çekmek veya seçmek için Android'in kendi kamera ve fotoğraf seçicisi kullanılır.</p>
 <h2 id="s-5-yapay-zeka-ozellikleri-ve-gonderilen-veri">5. Yapay zekâ özellikleri ve gönderilen veri</h2>
-<p>Fedmode'un telefonunuzdan internete çıkan tek isteği, ABD'deki yapay zekâ hizmet sağlayıcısına giden HTTPS istekleridir. Başka hiçbir sunucuya, reklam, analiz, çökme raporu veya ödeme servisine veri gönderilmez.</p>
+<p>Fedmode'un telefonunuzdan internete çıkan istekleri yapay zekâ istekleri ve abonelik kontrolüdür. Yapay zekâ istekleri HTTPS ile şifreli olarak önce sunucumuza gelir, oradan ABD'deki yapay zekâ hizmet sağlayıcısına iletilir; cevap aynı yoldan döner. Reklam, analiz veya çökme raporu servisine veri gönderilmez.</p>
+<p>Sunucumuz, yapay zekâ hizmetinin erişim anahtarını korumak ve kötüye kullanımı sınırlamak için vardır. İsteği yalnızca iletim sırasında bellekte işler; yazdıklarınızı, fotoğrafınızı ve cevabı saklamaz, günlüğe yazmaz. IP adresiniz, aynı yerden çok sayıda istek gelmesini önlemek için kısa süre bellekte tutulur, kaydedilmez. Yalnızca iki sayı kaydedilir: bütün kullanıcıların o günkü toplam istek sayısı ve her aboneliğin o günkü istek sayısı. İkincisi, satın alma kodundan üretilen ve geri çevrilemeyen bir kodun altında durur, adınızı ya da Google hesabınızı içermez ve ertesi gece silinir. Sunucumuz Cloudflare, Inc. altyapısında çalışır (8. bölüm).</p>
+<p><strong>Abonelik kontrolü.</strong> Pro'yu Google Play satar; kart bilginizi Google işler, biz görmeyiz. Abone olduysanız uygulama, Google Play'in verdiği satın alma kodunu sunucumuza gönderir. Sunucumuz bu kodla Google'a aboneliğin geçerli olup olmadığını, hangi plan olduğunu, bitiş tarihini ve yenilenip yenilenmeyeceğini sorar ve cevabı telefonunuza iletir. Kodu saklamaz. Telefonunuza bir gün geçerli bir geçiş kartı verir; yapay zekâ istekleri bu kartla gelir.</p>
 <p>Sağlayıcı, Fedmode adına isteği işleyip yanıt döndürür. Taraflar arasındaki hukuki ilişki: [AI_SAGLAYICI_DPA]. Sağlayıcı istekleri ve cevapları en geç 30 gün içinde siler. Kötüye kullanım tespit ederse en çok 2 yıl, yasa gerektirirse o süre kadar tutabilir. Fedmode'un kendisi bu istekleri saklamaz. Sağlayıcının kendi şartları da geçerlidir.</p>
 <p>Her istek yalnızca bir özelliği çalıştırmak için gönderilir:</p>
 <div class="table-wrap" role="region" aria-label="Tablo 4" tabindex="0"><table>
@@ -255,7 +270,7 @@
 </tr>
 <tr>
 <td>Haftalık program soruları ve programı (siz dokununca)</td>
-<td>Ad, yaş, cinsiyet seçimi, boy, kilo, hedef, aktivite, hedefler, uyku saatleri, engeller, "neden" notu, ekran süresi ve uygulamalar; program sorularına verdiğiniz cevaplar (rutin, bütçe, yemeği kimin pişirdiği, kaçındığınız besinler gibi beslenme kısıtları, serbest not); son 7 günün özeti; önceki programda yapılmayan görevler</td>
+<td>Ad, yaş, cinsiyet seçimi, boy, kilo, hedef kilo, hedef, aktivite, günlük hedefler, diğer amaçlarınız, uyku saatleri, engeller, "neden" notu, ekran süresi ve uygulamalar; program sorularına verdiğiniz cevaplar (rutin, bütçe, yemeği kimin pişirdiği, kaçındığınız besinler gibi beslenme kısıtları, serbest not); son 7 günün özeti; önceki programda yapılmayan görevler</td>
 </tr>
 </tbody>
 </table></div>
@@ -339,8 +354,8 @@
 <li>Bu verileri reklam için, kişiselleştirilmiş veya ilgi alanına dayalı reklam dahil, kullanmayız.</li>
 <li>Bu verileri veri simsarlarına, reklam platformlarına, bilgi yeniden satıcılarına veya başka üçüncü taraflara satmayız.</li>
 <li>Bu verileri kredi değerlendirmesi veya kredilendirme amacıyla kullanmayız.</li>
-<li>Bu verileri, kullanıcıya dönük özelliğin gerektirdiği sağlayıcı aktarımı dışında üçüncü taraflara aktarmayız. Tek aktarım, açık rızanızla ve yalnızca istediğiniz özelliği çalıştırmak için yapay zekâ sağlayıcısına yapılır (5. bölüm). Bunun dışında yalnızca güvenlik, hukuka uyum veya sizin açık, bilgilendirilmiş onayınız hâlinde aktarım yapılır.</li>
-<li>Fedmode'un uygulama verileri için bir sunucusu olmadığından, çalışanlarımızın Health Connect verilerinizi okuması söz konusu değildir. İleride bir sunucu eklenirse, verilerinize insan erişimi yalnızca açık izninizle, güvenlik veya hukuka uyum için ya da toplulaştırılmış ve kimliksizleştirilmiş iç işlemler için olur ve bu politika önce güncellenir.</li>
+<li>Bu verileri, kullanıcıya dönük özelliğin gerektirdiği sağlayıcı aktarımı dışında üçüncü taraflara aktarmayız. Tek aktarım, açık rızanızla ve yalnızca istediğiniz özelliği çalıştırmak için, sunucumuzun altyapı sağlayıcısı üzerinden yapay zekâ sağlayıcısına yapılır (5. bölüm). Bunun dışında yalnızca güvenlik, hukuka uyum veya sizin açık, bilgilendirilmiş onayınız hâlinde aktarım yapılır.</li>
+<li>Sunucumuz yapay zekâ isteklerini saklamadığından ve günlüğe yazmadığından, çalışanlarımızın Health Connect verilerinizi okuması söz konusu değildir. Bu değişirse, verilerinize insan erişimi yalnızca açık izninizle, güvenlik veya hukuka uyum için ya da toplulaştırılmış ve kimliksizleştirilmiş iç işlemler için olur ve bu politika önce güncellenir.</li>
 <li>Veriler tıbbi tanı, tedavi veya sigorta değerlendirmesi için kullanılmaz.</li>
 <li>Health Connect kaynaklı veriler yapay zekâ sağlayıcısı tarafından model eğitimi için kullanılmaz; bu, [AI_SAGLAYICI_DPA] sözleşmesinde yazılı olarak yer alır.</li>
 </ol>
@@ -375,14 +390,26 @@
 </tr>
 <tr>
 <td>Cloudflare, Inc.</td>
+<td>Yapay zekâ isteklerini ve abonelik kontrolünü ileten sunucumuzun altyapısı (veri işleyen); içerik saklanmaz</td>
+<td>Amerika Birleşik Devletleri merkezli; istek size yakın bir veri merkezinde işlenir, bu merkez Türkiye dışında olabilir</td>
+<td>5. bölümdeki özellikleri kullandığınızda ya da abone olduğunuzda</td>
+</tr>
+<tr>
+<td>Google (Google Play)</td>
+<td>Aboneliği satan ve yöneten mağaza; satın alma kodunun geçerli olup olmadığını bildirir</td>
+<td>Google'ın kendi şartlarına göre</td>
+<td>Yalnızca abone olduğunuzda</td>
+</tr>
+<tr>
+<td>Cloudflare, Inc.</td>
 <td>Web sitesindeki bekleme listesi formunu işleyen (veri işleyen)</td>
 <td>Amerika Birleşik Devletleri merkezli; kayıt Avrupa Birliği'ndeki sunucularda durur</td>
 <td>Yalnızca web sitesinde bekleme listesine e-posta yazdığınızda</td>
 </tr>
 </tbody>
 </table></div>
-<p>Başka alıcı yoktur. Telefonunuzdaki veriler Fedmode'a gelmez. Google Play, uygulamayı dağıtır ve aboneliklerinizi yönetir; bu, Google ile aranızdaki ilişkidir.</p>
-<p>Yurt dışına aktarım 6698 sayılı Kanun'un 9. maddesine göre yapılır. Dayanak: Kurul standart sözleşmesi (imzalı ve Kurum'a bildirilmiş) + md. 6 kapsamında açık rıza; standart sözleşme bildirilmeden yapay zekâ özellikleri yayına alınmaz. Açık rıza, sürekli aktarımın tek başına dayanağı sayılmaz; standart sözleşmeye ek olarak alınır ve özel nitelikli verilerin işlenmesi içindir. Aktarımı kabul etmek zorunda değilsiniz; kabul etmezseniz yapay zekâ özellikleri kullanılamaz (5. bölüm). Web sitesindeki form sağlayıcısı için de aynı madde uygulanır; bekleme listesine yazmak tamamen isteğe bağlıdır. Aynı yerden çok sayıda deneme yapılmasını önlemek için IP adresiniz kısa süre bellekte tutulur, kaydedilmez.</p>
+<p>Uygulamadaki verilerinizin başka alıcısı yoktur. Fedmode, telefonunuzdaki verilerin bir kopyasını tutmaz. Google Play uygulamayı dağıtır, ödemeyi alır ve aboneliğinizi yönetir; bu, Google ile aranızdaki ilişkidir. Uygulamanın dışında: bize yazdığınız e-posta, e-posta hizmeti aldığımız sağlayıcıdan; web sitesi ziyaretiniz, siteyi barındıran sağlayıcıdan geçer; bekleme listesi onayınız, duyuru gönderilirse yasal zorunluluk olan İleti Yönetim Sistemi'ne (İYS) kaydedilir.</p>
+<p>Yurt dışına aktarım 6698 sayılı Kanun'un 9. maddesine göre yapılır. Dayanak: Kurul standart sözleşmesi (imzalı ve Kurum'a bildirilmiş) + md. 6 kapsamında açık rıza; standart sözleşme bildirilmeden yapay zekâ özellikleri yayına alınmaz. Açık rıza, sürekli aktarımın tek başına dayanağı sayılmaz; standart sözleşmeye ek olarak alınır ve özel nitelikli verilerin işlenmesi içindir. Aktarımı kabul etmek zorunda değilsiniz; kabul etmezseniz yapay zekâ özellikleri kullanılamaz (5. bölüm). Sunucumuzun altyapı sağlayıcısı ve web sitesindeki form sağlayıcısı için de aynı madde uygulanır; bekleme listesine yazmak tamamen isteğe bağlıdır. Aynı yerden çok sayıda deneme yapılmasını önlemek için IP adresiniz kısa süre bellekte tutulur, kaydedilmez.</p>
 <h2 id="s-9-hukuki-sebepler">9. Hukuki sebepler</h2>
 <div class="table-wrap" role="region" aria-label="Tablo 7" tabindex="0"><table>
 <thead>
@@ -407,6 +434,10 @@
 <tr>
 <td>Health Connect'ten okuma</td>
 <td>Açık rıza ve Android izni</td>
+</tr>
+<tr>
+<td>Aboneliği doğrulama ve bir aboneliğin günlük kullanımını sayma</td>
+<td>Kanun md. 5/2(c): sözleşmenin ifası (Abonelik Koşulları)</td>
 </tr>
 <tr>
 <td>Web sitesi bekleme listesi (e-posta adresi, yalnızca yayın duyurusu)</td>
@@ -465,6 +496,24 @@
 <td>Health Connect ayarları</td>
 </tr>
 <tr>
+<td>Sunucumuzdan geçen yapay zekâ istekleri ve satın alma kodu</td>
+<td>Yalnızca bellekte, iletim sırasında</td>
+<td>Saklanmaz. Bütün kullanıcıların günlük toplam istek sayısı kaydedilir; bu sayı kimseye bağlanamaz</td>
+<td>Silinecek kişisel kayıt yoktur</td>
+</tr>
+<tr>
+<td>Bir aboneliğin o günkü istek sayısı (geri çevrilemeyen bir kodun altında)</td>
+<td>Sunucumuzun veri tabanı (Cloudflare, Inc.)</td>
+<td>Ertesi gece silinir; geri alma kopyasından en geç 30 gün içinde düşer</td>
+<td>Kendiliğinden</td>
+</tr>
+<tr>
+<td>Abonelik durumu ve bir günlük geçiş kartı</td>
+<td>Telefon</td>
+<td>Abonelik bitince silinir</td>
+<td>Kendiliğinden; uygulamayı kaldırmak</td>
+</tr>
+<tr>
 <td>Yapay zekâ isteklerinin sağlayıcıdaki kopyası</td>
 <td>Yapay zekâ hizmet sağlayıcısı (ABD)</td>
 <td>En geç 30 gün; hizmet, kötüye kullanım tespit ederse en çok 2 yıl, yasa gerektirirse o süre kadar</td>
@@ -493,9 +542,9 @@
 <p>Uygulamayı kaldırdığınızda telefondaki kopyalar silinir; Health Connect'teki ve sağlayıcıdaki kopyalar silinmez. Google yedeğinde kalan kopya Google'ın yönetimindedir.</p>
 <h2 id="s-11-guvenlik">11. Güvenlik</h2>
 <ul>
-<li>Yapay zekâ istekleri HTTPS ile şifreli gönderilir.</li>
+<li>Yapay zekâ istekleri telefondan sunucumuza ve oradan sağlayıcıya HTTPS ile şifreli gider. Yapay zekâ hizmetinin erişim anahtarı uygulamada değil, sunucuda şifreli durur.</li>
 <li>Veriler telefonun uygulama alanında Android'in uygulama yalıtımı ile korunur. Ek bir şifreleme yoktur; telefonunuzu ekran kilidiyle koruyun.</li>
-<li>Uygulama verileriniz için bir Fedmode sunucusu ve sızabilecek bir Fedmode veri tabanı yoktur. Web sitesindeki bekleme listesi Cloudflare'de ayrı bir veri tabanında durur ve yalnızca 10. bölümde sayılan bilgileri içerir. Sağlayıcılardaki işleme sağlayıcının güvenliğine tabidir.</li>
+<li>Sunucumuz uygulama verilerinizi saklamadığı için, sızabilecek bir kullanıcı veri tabanı yoktur. Web sitesindeki bekleme listesi Cloudflare'de ayrı bir veri tabanında durur ve yalnızca 10. bölümde sayılan bilgileri içerir. Sağlayıcılardaki işleme sağlayıcının güvenliğine tabidir.</li>
 <li>Bir ihlal olursa, yasal süre ve yöntemlerle size ve Kurum'a bildiririz.</li>
 </ul>
 <h2 id="s-12-cocuklar-ve-yas-snr">12. Çocuklar ve yaş sınırı</h2>
@@ -522,7 +571,7 @@ g) İşlenen verilerin münhasıran otomatik sistemlerle analiz edilmesi suretiy
 <li>Güvenli elektronik imzalı e-posta ile kvkk@fedmode.com adresine.</li>
 </ol>
 <p>Başvurunuzda adınız soyadınız, T.C. kimlik numaranız (yabancılar için uyruk/pasaport numarası), tebligat adresiniz, iletişim bilgileriniz ve talebiniz bulunmalıdır. Kimliğinizi doğrulamamız gerekebilir.</p>
-<p>Hesap olmadığı ve uygulama verileriniz bize gelmediği için, bekleme listesine yazdığınız e-posta adresi dışında Fedmode'un elinde kimliğinizle eşleşen bir kayıt çoğunlukla yoktur; telefonunuzdaki verilere erişiminiz ve silmeniz uygulamanın kendisindendir. Bu durumda başvurunuza bunu açıklayan bir yanıt veririz.</p>
+<p>Hesap olmadığı ve uygulama verilerinizi saklamadığımız için Fedmode'un elinde kimliğinizle eşleşebilecek kayıtlar şunlardır: bize yazdığınız destek e-postaları, KVKK başvurularınız ve web sitesindeki bekleme listesine yazdıysanız e-posta adresiniz ile onay kaydınız; telefonunuzdaki verilere erişiminiz ve silmeniz uygulamanın kendisindendir. Bu durumda başvurunuza bunu açıklayan bir yanıt veririz.</p>
 <p>Başvurunuzu, talebin niteliğine göre en geç otuz gün içinde ücretsiz sonuçlandırırız. İşlemin ayrıca bir maliyeti gerektirmesi hâlinde Kurul'un belirlediği tarifedeki ücret alınabilir. Yanıtı yetersiz bulursanız, yanıtı öğrendiğiniz tarihten itibaren otuz gün ve her hâlükârda başvuru tarihinden itibaren altmış gün içinde Kişisel Verileri Koruma Kurulu'na şikâyet edebilirsiniz (md. 14).</p>
 <h2 id="s-14-reklam-ve-sats">14. Reklam ve satış</h2>
 <p>Verilerinizi reklam için kullanmayız, satmayız, kiralamayız. Uygulamada reklam yoktur. Bekleme listesi dışında pazarlama iletisi göndermiyoruz. Web sitesinde bekleme listesine e-posta adresinizi yazarsanız, yalnızca Fedmode yayımlandığında tek bir duyuru e-postası gönderilir; bunun için ayrı onayınız alınır (<a href="/ticari-ileti/">Ticari Elektronik İleti Onayı</a>) ve her e-postada tek tıkla çıkış bağlantısı bulunur. Başka pazarlama iletisi için de ayrı izin gerekir.</p>

@@ -64,8 +64,8 @@
 <div class="doc"><div class="prose"><p class="draft" role="note">Draft, not in force. This text describes the app as it will be at release (it applies once release gates G1-G14 are closed) and will be reviewed by a lawyer first. Fields in square brackets will be filled in. The Turkish text is the master.</p><p>Effective date: [YURURLUK_TARIHI] · App: Fedmode (Android, package com.fedmode.fedmode) · Section numbers match the Turkish text.</p>
 <h2 id="s-1-summary">1. Summary</h2>
 <ul>
-<li>We store none of the data you keep in the app. Fedmode has no accounts and no Fedmode server for your app data; your records stay on your phone and never come to us. The e-mail address you enter on the website waitlist is the exception (section 8).</li>
-<li>The only data that leaves the phone is for the AI features. When you use them, the data listed in section 5 is sent to our AI service provider in the United States.</li>
+<li>We store none of the data you keep in the app. Fedmode has no accounts; your records stay on your phone. AI requests and the subscription check pass through our server, but no content is stored or logged there (section 5). The e-mail address you enter on the website waitlist is the exception (section 8).</li>
+<li>Two things leave the phone. When you use the AI features, the data listed in section 5 is sent through our server to our AI service provider in the United States. If you subscribed, the purchase code that Google Play gave comes to our server, so that it can ask Google whether the subscription is valid.</li>
 <li>Health data is sensitive personal data. We process it only with your explicit consent, given separately and withdrawable at any time.</li>
 <li>We do not use your data for advertising and we do not sell it. The app has no ads, analytics or tracking tools.</li>
 <li>You can delete your data inside the app (see <a href="/en/account-deletion/">Account and Data Deletion</a> and section 10).</li>
@@ -85,7 +85,7 @@
 <li>Meal photos (resized copies, longest side at most 1400 px).</li>
 <li>Short summaries for home-screen widgets and the guard service (calories left, minutes left, greeting, quote of the day).</li>
 </ul>
-<p>None of this is sent to Fedmode or to a server. We cannot see it.</p>
+<p>This data stays on your phone. Only when you use an AI feature is the part it needs sent (section 5). We do not see it.</p>
 <p>If Android backup is on, app data may enter your Google backup. That is between you and Google and is managed in Android settings.</p>
 <h2 id="s-4-what-we-use-and-why">4. What we use and why</h2>
 <div class="table-wrap" role="region" aria-label="Table 1" tabindex="0"><table>
@@ -110,7 +110,7 @@
 <tr>
 <td>Water, steps, distance, workouts, sleep, weight</td>
 <td>Goal tracking, earning minutes, coach answers</td>
-<td>You; optionally Health Connect</td>
+<td>You; for steps the phone's step sensor, if you allow it; optionally Health Connect</td>
 </tr>
 <tr>
 <td>Mood, energy, stress, urge notes</td>
@@ -126,6 +126,11 @@
 <td>Coach chat</td>
 <td>Answer questions</td>
 <td>You</td>
+</tr>
+<tr>
+<td>Purchase code and subscription status (only if you subscribed)</td>
+<td>Ask Google whether the subscription is paid, open Pro, limit the daily AI use of one subscription</td>
+<td>Google Play</td>
 </tr>
 <tr>
 <td>Notification settings and times</td>
@@ -151,7 +156,15 @@
 <tbody>
 <tr>
 <td>Internet</td>
-<td>Send AI requests</td>
+<td>Send AI requests and the subscription check</td>
+</tr>
+<tr>
+<td>Google Play billing</td>
+<td>Sell Pro through Google Play</td>
+</tr>
+<tr>
+<td>Physical activity</td>
+<td>Count your steps with the phone's step sensor</td>
 </tr>
 <tr>
 <td>Notifications</td>
@@ -185,7 +198,9 @@
 </table></div>
 <p>Fedmode does not ask for camera, location, microphone, contacts or storage permissions. Android's own camera and photo picker are used.</p>
 <h2 id="s-5-ai-features-and-what-is-sent">5. AI features and what is sent</h2>
-<p>The only request Fedmode makes from your phone to the internet is an HTTPS request to the AI service provider in the USA. Nothing goes to any advertising, analytics, crash-reporting or payment service.</p>
+<p>The requests Fedmode makes from your phone to the internet are AI requests and the subscription check. AI requests go encrypted over HTTPS to our server first, which passes them on to the AI service provider in the USA; the answer comes back the same way. Nothing goes to any advertising, analytics or crash-reporting service.</p>
+<p>Our server exists to protect the access key of the AI service and to limit misuse. It handles a request in memory only while passing it on; it does not store or log what you write, your photo or the answer. Your IP address is held in memory for a short time to stop large numbers of requests from one place, and is not stored. Only two numbers are recorded: the total number of requests from all users on that day, and the number of requests of each subscription on that day. The second one is kept under a code that is made from the purchase code and cannot be turned back; it does not contain your name or your Google account and is deleted the following night. Our server runs on the infrastructure of Cloudflare, Inc. (section 8).</p>
+<p><strong>Subscription check.</strong> Google Play sells Pro; Google processes your card details and we never see them. If you subscribed, the app sends the purchase code that Google Play gave to our server. Our server asks Google with this code whether the subscription is valid, which plan it is, when it ends and whether it renews, and passes the answer to your phone. It does not store the code. It gives your phone a pass that is valid for one day; AI requests come with this pass.</p>
 <p>The provider processes the request on Fedmode's behalf and returns a reply. Legal relationship: [AI_SAGLAYICI_DPA]. The provider deletes requests and answers within 30 days. If it detects misuse it may keep them for up to 2 years, and where the law requires it, for that period. Fedmode itself does not store these requests. The provider's own terms also apply.</p>
 <div class="table-wrap" role="region" aria-label="Table 3" tabindex="0"><table>
 <thead>
@@ -225,7 +240,7 @@
 </tr>
 <tr>
 <td>Weekly program questions and program (on tap)</td>
-<td>Name, age, sex choice, height, weight, goal, activity, aims, sleep times, obstacles, why note, screen hours and apps; your answers (routine, budget, who cooks, foods avoided such as vegetarian/lactose/gluten, free note); a 7-day summary; tasks missed in the previous program</td>
+<td>Name, age, sex choice, height, weight, target weight, goal, activity, daily targets, aims, sleep times, obstacles, why note, screen hours and apps; your answers (routine, budget, who cooks, foods avoided such as vegetarian/lactose/gluten, free note); a 7-day summary; tasks missed in the previous program</td>
 </tr>
 </tbody>
 </table></div>
@@ -309,8 +324,8 @@
 <li>We do not use this data for advertising, including personalised or interest-based advertising.</li>
 <li>We do not sell this data to data brokers, advertising platforms, information resellers or other third parties.</li>
 <li>We do not use this data for credit-worthiness or lending decisions.</li>
-<li>We do not transfer this data to third parties except as needed to provide the user-facing feature you asked for. The only such transfer is to the AI provider, with your explicit consent (section 5). Otherwise a transfer happens only for security, legal compliance, or with your explicit, informed consent.</li>
-<li>Fedmode has no server for app data, so our staff do not read your Health Connect data. If a server is added later, human access will be only with your explicit permission, for security or legal compliance, or for aggregated, de-identified internal operations, and this policy will be updated first.</li>
+<li>We do not transfer this data to third parties except as needed to provide the user-facing feature you asked for. The only such transfer is to the AI provider, through the infrastructure provider of our server, with your explicit consent (section 5). Otherwise a transfer happens only for security, legal compliance, or with your explicit, informed consent.</li>
+<li>Our server does not store or log AI requests, so our staff do not read your Health Connect data. If this changes, human access will be only with your explicit permission, for security or legal compliance, or for aggregated, de-identified internal operations, and this policy will be updated first.</li>
 <li>The data is not used for medical diagnosis, treatment or insurance assessment.</li>
 <li>Health Connect data is not used by the AI provider to train models; this is written into the contract ([AI_SAGLAYICI_DPA]).</li>
 </ol>
@@ -345,14 +360,26 @@
 </tr>
 <tr>
 <td>Cloudflare, Inc.</td>
+<td>Infrastructure of our server, which passes on AI requests and the subscription check (processor); no content is stored</td>
+<td>Based in the United States; the request is handled in a data centre near you, which may be outside Türkiye</td>
+<td>When you use the section 5 features or subscribe</td>
+</tr>
+<tr>
+<td>Google (Google Play)</td>
+<td>The store that sells and manages the subscription; says whether the purchase code is valid</td>
+<td>Under Google's own terms</td>
+<td>Only when you subscribe</td>
+</tr>
+<tr>
+<td>Cloudflare, Inc.</td>
 <td>Processes the waitlist form on the website (processor)</td>
 <td>Based in the United States; the record stays on servers in the European Union</td>
 <td>Only when you enter your e-mail on the website waitlist</td>
 </tr>
 </tbody>
 </table></div>
-<p>There are no other recipients. Data on your phone does not come to Fedmode. Google Play distributes the app and manages subscriptions; that is a relationship between you and Google.</p>
-<p>The transfer abroad follows Article 9 of Law 6698. Basis: Board standard contract (signed and notified to the Authority) + explicit consent under art. 6; the AI features are not released until the standard contract has been notified. Explicit consent alone is not treated as the basis for a continuing transfer; it is taken in addition to the standard contract, for the processing of special-category data. You do not have to accept it; if you do not, the AI features are unavailable (section 5). The same article applies to the waitlist form provider; joining the waitlist is optional. To stop large numbers of attempts from one place, your IP address is held in memory for a short time and is not stored.</p>
+<p>The data in the app has no other recipients. Fedmode keeps no copy of the data on your phone. Google Play distributes the app, takes the payment and manages your subscription; that is a relationship between you and Google. Outside the app: an e-mail you write to us passes through the provider of our e-mail service; a visit to the website passes through the provider that hosts it; if the announcement is sent, your waitlist consent is recorded in the İYS system (the Turkish Message Management System), as the law requires.</p>
+<p>The transfer abroad follows Article 9 of Law 6698. Basis: Board standard contract (signed and notified to the Authority) + explicit consent under art. 6; the AI features are not released until the standard contract has been notified. Explicit consent alone is not treated as the basis for a continuing transfer; it is taken in addition to the standard contract, for the processing of special-category data. You do not have to accept it; if you do not, the AI features are unavailable (section 5). The same article applies to the infrastructure provider of our server and to the waitlist form provider; joining the waitlist is optional. To stop large numbers of attempts from one place, your IP address is held in memory for a short time and is not stored.</p>
 <h2 id="s-9-legal-bases">9. Legal bases</h2>
 <div class="table-wrap" role="region" aria-label="Table 6" tabindex="0"><table>
 <thead>
@@ -377,6 +404,14 @@
 <tr>
 <td>Reading from Health Connect</td>
 <td>Explicit consent and Android permission</td>
+</tr>
+<tr>
+<td>Checking the subscription and counting the daily use of one subscription</td>
+<td>Art. 5/2(c): performance of a contract (Subscription Terms)</td>
+</tr>
+<tr>
+<td>Website waitlist (e-mail address, release announcement only)</td>
+<td>Art. 5/1: explicit consent; Law No. 6563 for commercial electronic messages</td>
 </tr>
 <tr>
 <td>Support correspondence</td>
@@ -430,6 +465,24 @@
 <td>Health Connect settings</td>
 </tr>
 <tr>
+<td>AI requests and the purchase code passing through our server</td>
+<td>In memory only, while they are passed on</td>
+<td>Not stored. The daily total number of requests from all users is recorded; it cannot be linked to anyone</td>
+<td>There is no personal record to delete</td>
+</tr>
+<tr>
+<td>Number of requests of one subscription on that day (under a code that cannot be turned back)</td>
+<td>Our server's database (Cloudflare, Inc.)</td>
+<td>Deleted the following night; leaves the recovery copy within 30 days</td>
+<td>By itself</td>
+</tr>
+<tr>
+<td>Subscription status and the one-day pass</td>
+<td>Phone</td>
+<td>Deleted when the subscription ends</td>
+<td>By itself; uninstall</td>
+</tr>
+<tr>
 <td>The provider's copy of AI requests</td>
 <td>AI service provider (US)</td>
 <td>At most 30 days; up to 2 years if the service detects misuse, or as long as the law requires</td>
@@ -458,9 +511,9 @@
 <p>Uninstalling deletes the copies on the phone, not those in Health Connect or at the provider. A copy in a Google backup is managed by Google.</p>
 <h2 id="s-11-security">11. Security</h2>
 <ul>
-<li>AI requests are sent encrypted over HTTPS.</li>
+<li>AI requests go encrypted over HTTPS from the phone to our server and from there to the provider. The access key of the AI service is kept encrypted on the server, not in the app.</li>
 <li>Data on the phone is protected by Android app isolation, with no extra encryption. Protect your phone with a screen lock.</li>
-<li>There is no Fedmode server for your app data and no Fedmode database of it to leak. The website waitlist is kept in a separate database at Cloudflare and holds only the information listed in section 10. Processing at the providers is subject to their security.</li>
+<li>Our server does not store your app data, so there is no user database to leak. The website waitlist is kept in a separate database at Cloudflare and holds only the information listed in section 10. Processing at the providers is subject to their security.</li>
 <li>If a breach occurs we notify you and the Authority in the legal time and manner.</li>
 </ul>
 <h2 id="s-12-children-and-age-limit">12. Children and age limit</h2>
@@ -478,7 +531,7 @@
 <li>E-mail with a secure electronic signature to kvkk@fedmode.com.</li>
 </ol>
 <p>Include your name, T.C. ID number (passport/nationality number for foreigners), address for notices, contact details and request. We may need to verify your identity.</p>
-<p>Because there are no accounts and your app data does not come to us, Fedmode usually holds no record matching your identity, apart from an e-mail address you entered on the waitlist; access to and deletion of data on your phone is through the app. We will answer with that explanation.</p>
+<p>Because there are no accounts and we do not store your app data, Fedmode usually holds no record matching your identity, apart from an e-mail address you entered on the waitlist; access to and deletion of data on your phone is through the app. We will answer with that explanation.</p>
 <p>We conclude requests as soon as possible and within thirty days at the latest, free of charge, unless the work requires a cost, in which case the Board's tariff may apply. If you find the answer insufficient, you may complain to the Personal Data Protection Board within thirty days of learning the answer, and in any case within sixty days of your application (art. 14).</p>
 <h2 id="s-14-advertising-and-sale">14. Advertising and sale</h2>
 <p>We do not use your data for ads, sell it or rent it. There are no ads in the app. We send no marketing messages other than the waitlist: if you enter your e-mail on the website waitlist, we send one announcement e-mail when Fedmode is released, with your separate consent (<a href="/en/commercial-messages/">Consent to Commercial Electronic Messages</a>). Every e-mail has a one-click unsubscribe link. Any other marketing message needs a separate consent.</p>
